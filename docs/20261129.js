@@ -118,4 +118,58 @@ bindCommon=function(){
 };
 overviewPage=analysisHome;
 
+
+/* Source-of-truth research synthesis: November 29 master (65 sheets, 54 relationship rows).
+   The November 28 57-row export is retained strictly as a historical drill-down,
+   never substituted for the current master. */
+const MASTER_20261129={
+ sheets:65,relationships:54,
+ bel:{restricted:79,own:8,incoming:71,manager:1,senders:[
+ {name:'Park Summit',units:24,id:'P2B-T-001',quality:'Recorded allocation'},
+ {name:'The Lindley',units:35,id:'P2B-T-008',quality:'Recorded allocation'},
+ {name:'Denizen · 3840 Sixth',units:4,id:'P2B-T-007',quality:'Administrative reconciliation'},
+ {name:'2426 Fourth',units:1,id:'',quality:'Administrative reconciliation'},
+ {name:'Mission Village · 3241',units:3,id:'',quality:'Administrative reconciliation'},
+ {name:'Mission Village · 3222',units:2,id:'',quality:'Administrative reconciliation'},
+ {name:'Mission Village · 2696',units:2,id:'',quality:'Administrative reconciliation'}]},
+ refuge:{total:41,senders:[
+ {name:'3930 Cleveland / Kanso',units:21,id:'P2B-T-1009',quality:'Documented administrative link'},
+ {name:'Flora + Fauna',units:14,id:'P2B-T-012',quality:'High-confidence inference'},
+ {name:'Apollo',units:6,id:'P2B-T-011',quality:'Very-high-confidence inference'}]}
+};
+function masterChartInfo(title,answer,method){return '<div class="master-chart-title"><div class="micro-label">RESEARCH QUESTION</div><h2>'+esc(title)+'</h2><p>'+answer+'</p></div>'}
+function belDiagram(){
+ const b=MASTER_20261129.bel,heights=b.senders.map(x=>x.units*3.75),sum=b.senders.reduce((a,x)=>a+x.units,0),
+ y0=20,scale=4.2;
+ let y=y0;
+ const links=b.senders.map((x,i)=>{
+  const h=Math.max(5,x.units*scale);
+  const y1=y+h/2;
+  const dy=38+(i*34)-y1;
+  const path='<path d="M 332 '+y1+' C 493 '+y1+', 509 '+(y1+dy)+', 664 '+(y1+dy)+'" stroke="'+(i<2?'#b6dcd4':'#d3c5ab')+'" stroke-width="'+Math.max(2,x.units*3.15)+'" stroke-opacity=".46" fill="none"/>';
+  y+=h+14;
+  return path;
+ }).join('');
+ return '<div class="bel-visual"><div class="bel-senders">'+b.senders.map(x=>'<div class="bel-sender"><span>'+esc(x.name)+'</span><b>'+x.units+'</b></div>').join('')+'</div><div class="bel-canvas"><svg viewBox="0 0 740 480" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bflow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#a6d7d0"/><stop offset="1" stop-color="#b6a892"/></linearGradient></defs><path d="M 15 36 L 740 36" stroke="#556165" stroke-dasharray="2 9" opacity=".6"/>'+links+'</svg><div class="bel-receiver"><span>THE BEL</span><strong>71</strong><small>incoming restricted units</small></div></div></div><div class="bel-bottom"><span>8 units · The Bel’s own CCHS obligation</span><span>71 transferred-in + 8 own = <b>79 restricted</b></span><span>1 manager unit, unrestricted</span></div>';
+}
+function refugeDiagram(){
+ const senders=MASTER_20261129.refuge.senders;
+ return '<div class="refuge-diagram"><div class="refuge-senders">'+senders.map((x,i)=>'<button type="button" class="refuge-sender" data-current-sender="'+esc(x.name)+'"><span class="refuge-number">0'+(i+1)+'</span><span class="refuge-name">'+esc(x.name)+'<small>'+esc(x.quality)+'</small></span><strong>'+x.units+' <small>units</small></strong></button>').join('')+'</div><div class="refuge-links" aria-hidden="true"><svg viewBox="0 0 180 300" preserveAspectRatio="none"><path d="M 0 47 C 88 47, 91 150, 180 150" /><path d="M 0 150 C 88 150, 91 150, 180 150"/><path d="M 0 252 C 88 252, 91 150, 180 150"/></svg></div><div class="refuge-receiver"><span>THE REFUGE / AMANI</span><strong>41</strong><small>reported incoming units</small><span class="residual">Unallocated arithmetic residual <b>0</b></span></div></div>';
+}
+function masterHomepage(){
+ const bel=MASTER_20261129.bel, refuge=MASTER_20261129.refuge;
+ return '<section class="research-cover"><div class="research-kicker">PERMITTED TO BUILD <span>—</span> SAN DIEGO HOUSING ACCOUNTABILITY</div><div class="research-cover-grid"><div><h1>Where do the affordable homes <em>actually land?</em></h1><p>The obligation starts at one project. The receiving units may be somewhere else. This research follows the money, the legal records, and the geography without confusing a permitted unit with a completed home.</p><div class="research-buttons"><button class="primary-link" data-target="geography">Explore the geography ↗</button><button class="quiet-link" data-target="relationships">Open historical row-level evidence ↗</button></div></div><div class="cover-figure"><span>MASTER RECONCILIATION · 29 NOV 2026</span><strong>54</strong><span>relationship / pathway records</span><div><b>65</b><small>workbook sheets, including evidence, financial and recorder records</small></div></div></div></section>'+
+ '<section class="master-section"><div class="section-index">01 / THE BEL</div>'+masterChartInfo('Where did The Bel’s 79 restricted apartments come from?','<strong>All 79 are accounted for:</strong> 71 incoming units attributed to seven origin projects, plus eight of The Bel’s own. The allocation residual is zero; the remaining question concerns sender-specific legal confirmation and occupancy.','')+'<div class="master-viz">'+belDiagram()+'</div><div class="chart-explanation"><div><b>Answer</b><p>Seven sending projects account for the 71 incoming units. Park Summit (24) and The Lindley (35) account for 59 of them. The remaining 12 come from Denizen, 2426 Fourth, and three Mission Village addresses.</p></div><div><b>What this does not establish</b><p>The arithmetic is reconciled. The executed sender-specific instruments and actual occupied-unit allocation require separate verification. The receiver’s grand opening does not prove every assigned unit was occupied.</p></div></div><details class="source-foot"><summary>How the 79 units were reconciled · source and method</summary><p>November 29 master, Findings Register F-03 and Relationship Ledger. 24 + 35 + 4 + 1 + 3 + 2 + 2 = 71 incoming; 71 + 8 own = 79 restricted. The unrestricted manager apartment is excluded. The 2026 SDHC grand-opening report corroborates 79 restricted apartments and one manager unit; sender-level credit is not established by that announcement.</p></details></section>'+
+ '<section class="master-section"><div class="section-index">02 / THE REFUGE</div>'+masterChartInfo('Which three developments account for the 41 units sent to The Refuge?','<strong>The analytic allocation is complete:</strong> 21 Cleveland/Kanso, 14 Flora + Fauna and six Apollo. Their evidentiary confidence differs. Rowyn is retained only as a superseded historical candidate.','')+'<div class="master-viz">'+refugeDiagram()+'</div><div class="chart-explanation"><div><b>Answer</b><p>The 21 Cleveland units are included in the 41-unit total, not added to it. The other 20 are attributed analytically to Flora + Fauna and Apollo.</p></div><div><b>Evidence boundary</b><p>Cleveland is an administratively documented connection. Flora + Fauna and Apollo remain high-confidence research identifications pending direct receiver-naming executed documents.</p></div></div><details class="source-foot"><summary>How the 41 units were reconciled · source and method</summary><p>November 29 master Findings Register F-01 and F-02; Relationship Ledger P2B-T-005, P2B-T-1009, P2B-T-011 and P2B-T-012; Recorder Evidence 2026-11-29. 21 + 14 + 6 = 41, with no residual. P2B-T-013 (Rowyn) is explicitly superseded as a current sender inference.</p></details></section>'+
+ '<section class="master-section master-question-grid"><div><div class="section-index">03 / DELIVERY EVIDENCE</div><h2>Does identifying an allocation prove housing was delivered?</h2><p class="master-standfirst"><strong>No.</strong> An assigned obligation, executed covenant, completed building, and occupied restricted unit are distinct outcomes. A receiving project’s opening demonstrates something different from the legal fulfillment of each sender’s specific allocation.</p><div class="delivery-rail"><div><span>01</span><b>Origin & obligation</b><small>Permit or program record</small></div><div><span>02</span><b>Receiving allocation</b><small>Administrative or executed agreement</small></div><div><span>03</span><b>Building completion</b><small>Opening / certificate evidence</small></div><div><span>04</span><b>Unit occupancy</b><small>Unit-level schedule and verification</small></div></div></div><div class="master-verification"><div class="micro-label">EVIDENCE STATUS IS NOT A PRODUCTION RATE</div><h3>Accounting can be closed while legal or delivery verification remains open.</h3><p>The Bel’s 79-unit composition is arithmetically reconciled and the building opened in June 2026. Individual sender-to-unit legal credit and occupancy are not established by the opening alone.</p><p>The Refuge’s 41-unit sender arithmetic is also reconciled, but the governing instrument evidence differs by sender.</p></div></section>'+
+ '<section class="master-section"><div class="section-index">04 / SPATIAL COMPARISON</div><h2>How does the geography change when affordability moves?</h2><p class="master-standfirst">Examine the origin and receiving coordinates, community-plan boundaries, proximity rings, and receiver concentration together. The map draws geographic relationships—not travel routes, transfers proved by proximity, or verified occupancy.</p>'+mapShell()+'</section>'+
+ '<div class="master-version-note"><b>Data lineage:</b> The front-page allocation findings come from the 65-sheet <i>Permitted_to_Build_MASTER_Current_2026-11-29.xlsx</i>. The map and searchable row-level export still use the earlier November 28 relationship snapshot and therefore may include superseded historical sender candidates; that secondary layer is not the controlling source for the current allocations. Full master-to-public-export synchronization remains outstanding.</div>';
+}
+overviewPage=masterHomepage;
+const masterBind=bindCommon;
+bindCommon=function(){
+ masterBind();
+ document.querySelectorAll('[data-current-sender]').forEach(x=>x.onclick=()=>{const id=x.dataset.currentSender.includes('Cleveland')?'P2B-T-1009':x.dataset.currentSender.includes('Flora')?'P2B-T-012':'P2B-T-011';goto('relationships',id)});
+};
+
 (async function init(){try{const response=await fetch(CSV,{cache:'no-store'});if(!response.ok)throw Error('Audited ledger CSV could not load');rows=parseCsv(await response.text());if(!rows.length)throw Error('No ledger rows parsed');let p=new URLSearchParams(location.search);tab=tabs.some(t=>t[0]===p.get('tab'))?p.get('tab'):'overview';try{const f=JSON.parse(p.get('focus')||'{}');if(rows.some(x=>x.Relationship_ID===f.relationshipId))focus=f.relationshipId}catch{}try{const r=await fetch('./communities.json.gz');if(r.ok&&typeof DecompressionStream!=='undefined')community=JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text())}catch(e){console.warn('Community overlay unavailable:',e)}render();document.body.dataset.ready='true'}catch(e){$('app').innerHTML='<div class="panel error"><h2>Unable to load ledger</h2><p>'+esc(e.message)+'</p></div>'}})();
