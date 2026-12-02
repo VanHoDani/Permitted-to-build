@@ -203,7 +203,7 @@ mapShell=function(){
  s=s.replace('data-layer="concentration"','data-layer="opportunity"').replace('Receiving-site concentration by community','2026 TCAC/HCD tract opportunity');
  s=s.replace('<div class="group"><div class="group-title">EVIDENCE FILTER</div>',
  '<div class="group"><div class="group-title">MAP EXTENT</div><button type="button" id="cluster-view" class="secondary-button">Uptown / North Park</button> <button type="button" id="all-view" class="secondary-button">All mapped locations</button></div><div class="group"><div class="group-title">EVIDENCE FILTER</div>');
- s=s.replace('<p id="map-count" class="note"></p>','<p id="map-count" class="note" aria-live="polite"></p><p id="opportunity-state" class="note"></p>');
+ s=s.replace('<p id="map-count" class="note"></p>','<p id="map-count" class="note" aria-live="polite"></p><p id="opportunity-state" class="note"></p><a class="source-link" href="https://www.treasurer.ca.gov/ctcac/opportunity/2026/" target="_blank" rel="noopener noreferrer">2026 TCAC/HCD official methodology and data ↗</a>');
  s=s.replace('<div class="group"><div class="group-title">READ THE MAP</div>', '<div class="group"><div class="group-title">READ THE MAP</div>');
  s=s.replace('Zoom changes symbol size moderately without changing underlying geography.','Symbols scale with zoom without recentering or resetting the map.');
  s=s.replace('<div class="map-layout">',coveragePanel()+'<div class="map-layout">');
@@ -276,7 +276,7 @@ function mapStatusLine(filter){
 function drawMap(){
  if(!$('map')||typeof L==='undefined')return;
  const tiles=mapSource(), filteredClasses=['flows','senders','receivers','fee','rings','communities','opportunity'];
- map=L.map('map',{preferCanvas:true,scrollWheelZoom:true,zoomControl:true,zoomSnap:.5,zoomDelta:.5}).setView([32.749,-117.157],13);
+ map=L.map('map',{preferCanvas:true,scrollWheelZoom:true,zoomControl:true,zoomSnap:1,zoomDelta:1}).setView([32.749,-117.157],13);
  const tile=L.tileLayer(tiles.url,{attribution:tiles.attribution,maxZoom:19,keepBuffer:3,updateWhenIdle:true,crossOrigin:true}).addTo(map);map.getPane('tilePane').classList.toggle('map-dark-tiles',mapState.basemap==='dark');
  let siteLayer=L.layerGroup().addTo(map), arcLayer=L.layerGroup().addTo(map), contextLayer=L.layerGroup().addTo(map), ringLayer=L.layerGroup().addTo(map);
  const draw=()=>{
