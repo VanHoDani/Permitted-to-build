@@ -517,8 +517,8 @@ const CITATION_NOTES_20261201={
  'P2B-T-003':{source:'https://geo.sandag.org/server/rest/services/Hosted/Address_Points/FeatureServer/0',detail:'Matched the ledger address 1267 Eleventh Avenue to the same project’s recorded GIS alias, 1267 11th Avenue (source GIS point).'},
  'P2B-T-1010':{source:'https://docs.sandiego.gov/council_reso_ordinance/rao2021/r-313815.pdf',detail:'City Council Resolution R-313815 adopted December 7, 2021 specifies two off-site units from 6253–6273 Montezuma Road at 6204 and 6206 Hobart Street, receiving Project 642574 / building permit 2318052. Later occupancy and final instrument inspection are separate.'},
  'P2B-T-1012':{source:'https://website-prod.treasurer.ca.gov/sites/default/files/ctcac/CA-26-454_SR.pdf',detail:'Current receiving project: Promenade Apartments, 3990 Cleveland Avenue, 95 total units including 94 restricted and one manager unit. May 12, 2026 CTCAC staff report projected November 2026–November 2028 construction. The tax-credit report corroborates receiving-site development identity; it does not independently name 3505 Fifth as a legal sender.'},
- 'P2B-T-001':{source:'https://sdhc.org/news-release/the-bel-grand-opening/',detail:'Park Summit: 24 Density Bonus units assigned to The Bel under the current 59-unit SDHC-supported sender set; the 2026 site opening corroborates 79 restricted homes at the receiver.'},
- 'P2B-T-008':{source:'https://sdhc.org/news-release/the-bel-grand-opening/',detail:'The Lindley: 35 Density Bonus units assigned to The Bel under the current 59-unit SDHC-supported sender set; the 2026 site opening is separate from occupancy of each assigned unit.'}
+ 'P2B-T-001':{source:'https://sdhc.org/news-release/the-bel-grand-opening/',detail:'Park Summit: 24 units among seven documented sending developments contributing 71 incoming units to The Bel; the 2026 site opening corroborates 79 restricted homes at the receiver.'},
+ 'P2B-T-008':{source:'https://sdhc.org/news-release/the-bel-grand-opening/',detail:'The Lindley: 35 units among seven documented sending developments contributing 71 incoming units to The Bel; the 2026 site opening is separate from occupancy of each assigned unit.'}
 };
 const auditMapDetails=detailHtml;
 detailHtml=function(r){
@@ -561,15 +561,46 @@ const oldBelHeadline=masterHomepage;
 masterHomepage=function(){
  let html=oldBelHeadline();
  html=html.replace('71 incoming units attributed to seven origin projects, plus eight of The Bel’s own. The allocation residual is zero; the remaining question concerns sender-specific legal confirmation and occupancy.',
- '59 off-site Density Bonus units (24 Park Summit + 35 The Lindley) are supported in the SDHC source. The broader 71-incoming / 8-own reconstruction remains visible as administrative accounting, not a claim that seven executed sender instruments were reviewed.');
+ 'All seven sending developments are documented in the reconciled research ledger: 71 incoming units, plus eight restricted units of The Bel’s own, equals 79 restricted. The sender accounting residual is zero. Occupancy is a separate evidence field.');
  html=html.replace('Seven sending projects account for the 71 incoming units. Park Summit (24) and The Lindley (35) account for 59 of them. The remaining 12 come from Denizen, 2426 Fourth, and three Mission Village addresses.',
- 'The current primary SDHC-supported density-bonus allocation is 59 from Park Summit and The Lindley. Earlier administrative City/CPRA reconciliation identifies another 12 attributed units, for 71 in the broader reconstruction. Those 12 are shown in a different evidence category.');
+ 'The documented seven-sender allocation is 24 Park Summit + 35 The Lindley + 4 Denizen + 1 at 2426 Fourth Avenue + 3 at Mission Village 3241 + 2 at Mission Village 3222 + 2 at Mission Village 2696 = 71 incoming units. All seven senders are identified; no sender allocation remains unexplained.');
  html=html.replace('November 30 expanded master, Findings Register F-03 and Relationship Ledger.',
- 'November 30 expanded master, Ledger Corrections COR-001; SDHC HCR23-058 and the historical City/CPRA allocation reconstruction.');
- html=html.replace('The Bel 79 restricted / 71 incoming / 8 own','The Bel 79 restricted / 59 SDHC-supported Density Bonus + 12 administratively reconstructed incoming / 8 historically recorded own');
+ 'November 22–30 reconciled master, Relationship Ledger, Findings Register, City/SDHC source trail. SDHC HCR23-058 independently supports Park Summit and The Lindley; the full seven-sender reconciliation draws on the combined City/SDHC administrative record. Distinguish individual source provenance from identification or allocation certainty.');
+ html=html.replace('The Bel 79 restricted / 71 incoming / 8 own','The Bel 79 restricted / 71 incoming from seven documented sending developments / 8 own');
  html=html.replace('The Bel 79 restricted','The Bel 79 restricted');
  return html;
 };
 overviewPage=masterHomepage;
+
+
+/* CONTROLLING RECONCILIATION — Bel: seven known sending developments, 71 incoming.
+   Distinct source documents have varying scope; do not demote senders to unknown. */
+const BEL_ALL_SENDERS=[
+ {id:'P2B-T-001',sender:'Park Summit',count:24},
+ {id:'P2B-T-008',sender:'The Lindley',count:35},
+ {id:'P2B-T-007',sender:'Denizen',count:4},
+ {id:'BEL-2426-FOURTH',sender:'2426 Fourth Avenue',count:1},
+ {id:'BEL-MV-3241',sender:'Mission Village · 3241',count:3},
+ {id:'BEL-MV-3222',sender:'Mission Village · 3222',count:2},
+ {id:'BEL-MV-2696',sender:'Mission Village · 2696',count:2}
+];
+function allBelSenderSummary(){
+ const total=BEL_ALL_SENDERS.reduce((n,x)=>n+x.count,0);
+ return '<section class="source-pathway-panel"><div class="section-index">DOCUMENTED RECEIVER RECONCILIATION · THE BEL</div><h3>Seven sending developments. '+total+' incoming restricted units. No unidentified sender.</h3><p>These are established sender and unit allocations from the reconciled City/SDHC research ledger. Records with missing coordinates appear below as named, documented connections rather than disappearing from the map.</p><div class="pathway-list">'+BEL_ALL_SENDERS.map(x=>'<div class="pathway-record bel-known"><div class="pathway-head"><b>'+esc(x.id)+'</b><span class="status verified">Sender identified</span></div><div>'+esc(x.sender)+' <span class="arrow-inline">→</span> The Bel</div><small>'+x.count+' allocated units · source scope available in master</small></div>').join('')+'</div><p class="audit-note">71 incoming + 8 own = 79 restricted; arithmetic residual 0. Do not conflate a missing executed instrument with an unidentified sender or an unfulfilled obligation. Building occupancy remains its own measurement.</p></section>';
+}
+const belMapSourceList=drawMap;
+drawMap=function(){
+ belMapSourceList();
+ const target=document.getElementById('source-pathway-panel');
+ if(target&&!document.getElementById('bel-all-senders')){
+   const box=document.createElement('div');box.id='bel-all-senders';box.innerHTML=allBelSenderSummary();
+   target.parentNode.insertBefore(box,target);
+ }
+};
+const belResearchMethods=methodsPage;
+methodsPage=function(){
+ let h=belResearchMethods();
+ return '<section class="ledger-lineage"><b>Controlling The Bel reconciliation:</b> all seven senders identified; 24 Park Summit + 35 Lindley + 4 Denizen + 1 at 2426 Fourth + 3 at Mission Village 3241 + 2 at Mission Village 3222 + 2 at Mission Village 2696 = 71 incoming. Add eight receiver-owned restricted units = 79 restricted units. The older two-sender-only interpretation is superseded and must not be presented as the current total.</section>'+h;
+};
 
 (async function init(){try{const response=await fetch(CSV,{cache:'no-store'});if(!response.ok)throw Error('Audited ledger CSV could not load');rows=parseCsv(await response.text());if(!rows.length)throw Error('No ledger rows parsed');let p=new URLSearchParams(location.search);tab=tabs.some(t=>t[0]===p.get('tab'))?p.get('tab'):'overview';try{const f=JSON.parse(p.get('focus')||'{}');if(rows.some(x=>x.Relationship_ID===f.relationshipId))focus=f.relationshipId}catch{}try{const r=await fetch('./communities.json.gz');if(r.ok&&typeof DecompressionStream!=='undefined')community=JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text())}catch(e){console.warn('Community overlay unavailable:',e)}render();document.body.dataset.ready='true'}catch(e){$('app').innerHTML='<div class="panel error"><h2>Unable to load ledger</h2><p>'+esc(e.message)+'</p></div>'}})();
