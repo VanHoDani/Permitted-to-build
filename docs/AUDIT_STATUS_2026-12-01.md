@@ -1,34 +1,45 @@
-# Permitted to Build — current audit status
-**Research state:** December 1, 2026. **Not a completed certification or citywide census.**
+# Permitted to Build — controlling audit and publication status (December 1, 2026)
 
-## Governing principle
-Display a documented origin-to-receiver relationship when supported by the City, SDHC, a recorded instrument, or a consistent evidence-led research reconciliation. Do **not** hide a relationship because a separate executed allocation schedule, construction final, or occupancy document has not been located. Keep a second, precise clarification indicator for the missing evidence. Track five different claims separately: identity/location, relationship, number of units, receiving-site completion, and sender-specific occupancy.
+## Non-regression and source hierarchy
+The Bel sender accounting is **resolved**: **seven known sending developments, 71 incoming restricted units**, plus **eight of The Bel's own restricted units** = **79 restricted units** (and one unrestricted manager apartment); arithmetic residual **zero**. Sender allocations: Park Summit 24 (T-001); The Lindley 35 (T-008); Denizen 4 (T-007); 2426 Fourth 1 (T-1005); Mission Village 3241 3 (T-1006); Mission Village 3222 2 (T-1007); Mission Village 2696 2 (T-1008). Never demote a named sender to unidentified merely because an executed instrument image or an individual occupancy record is not attached. Different primary documents may independently corroborate subsets; do not mistake the scope of one document for the complete reconciled ledger.
 
-Where records conflict, apply the latest *competent and relevant primary evidence to the specific field*; preserve the superseded claim in the provenance register, never silently delete it. Recency alone does not convert a preliminary estimate into controlling legal evidence.
+## Controlling analysis datasets
+- Current query: **55 rows** from `Query Base 2026-11-30` in the 74-sheet expanded master. **12** rows are flagged in that workbook as current primary transfer-query rows; this analytical flag is distinct from complete geographic pairs. One self-to-self Terrasini administrative row requires pathway classification review and is not silently treated as an offsite journey.
+- The **December 1 working master** contains **83 worksheets**, preserving the 77-sheet prior audit copy and appending publication, all-seven-Bel-sender, external-research-queue, current-source-access, assertion-testing, and subsequent verified-source sheets. The release file is available in the user's Research Housing policy Library.
+- Public CSV **`docs/downloads/relationship-ledger.csv`** now contains the **current 55 rows**, with location join status, current status, source trail, opportunity context and the original ID. The prior November 28 **57-row** snapshot is archived separately at `docs/downloads/relationship-ledger-2026-11-28-historical.csv`; it is NOT the live analytic query.
+- Geographic integrity at primary-current grain: **5 / 12 both endpoints**, **3 / 12 receiving endpoint only**, **4 / 12 neither endpoint**. GIS data is never inferred from project name alone. Other known sender/receiver allocations must appear in the table and evidence panel even when point placement is not justified.
+- Refuge/Amani: **41 inbound units once**; 21 Cleveland/Kanso directly documented administrative, 14 Flora + Fauna and 6 Apollo analytically reconciled at separately shown confidence. Rowyn is superseded, not an unidentified sender.
+- Query release audits: 55 unique relationship IDs; seven Bel IDs sum 71; + 8 = 79; twelve current primary rows. All reconciliation checks passed on publication export.
 
-## Master and joins
-- Current research source: `Permitted_to_Build_MASTER_IBA643_PRIORITY_ENTITY_EXPANDED_2026-11-30.xlsx`, 74 original sheets, 55 Query Base rows, 12 primary/current transfer rows, 173 quantified units.
-- December 1 working audit version: 77 sheets, preserving all 74 originals and adding `Geographic Audit 2026-12-01`, `Evidence Queue 2026-12-01`, and `Public Records Verified 12-01`.
-- The working master corrects the receiver point for `P2B-T-003` from `GIS Locations`, using the canonical location for “1267 11th Avenue,” also described as 1267 Eleventh Avenue: 32.71858348176153, -117.1544025772377.
-- Current primary GIS coverage: **5/12 full coordinate pairs, 3/12 one endpoint, 4/12 neither endpoint**. The other documented pathways must remain visible in source-named relationship panels, not vanish from the website. No coordinates were invented.
-- Audit scan: 74 worksheets, 55 query-base rows, 328 Evidence Register rows, 19 Open Records Entity Leads, and 59 preliminary issue classifications. This is a structural/internal join audit, **not an exhausted external government-database inquiry**.
-- The earlier 57-row November 28 downloadable CSV is historical and **not** the controlling 55-row November 30 query universe. The public dashboard still needs a full current master-to-public-export synchronization.
+## External primary-source findings checked December 1, 2026
+- SDHC The Bel June 8, 2026 grand opening: 79 affordable units plus manager apartment. Its FY26 annual report quotes a resident living there, establishing *some site occupancy*, not a sender-by-sender occupied count:
+  - https://sdhc.org/news-release/the-bel-grand-opening/
+  - https://sdhc.org/about-us/media-center/multimedia-reports/fy26-annual-report/affordable-housing/
+- SDHC ShoreLINE: 124 affordable apartments opened April 30, 2024; SDHC FY24 annual report includes occupant narrative. Separately, the ledger connects 10 units from Twain to ShoreLINE:
+  - https://sdhc.org/news-release/shorline-grand-opening/
+  - https://sdhc.org/about-us/media-center/multimedia-reports/fy24-annual-report/affordable-housing/
+- City Council resolution R-313815: two off-site affordable units at 6204 and 6206 Hobart from 6253-6273 Montezuma, receiving PRJ 642574 / permit 2318052. Certificate-of-occupancy requirement is explicit, proof of actual completion not acquired:
+  - https://docs.sandiego.gov/council_reso_ordinance/rao2021/R-313815.pdf
+- CTCAC May 2026: Promenade Apartments / 3990 Cleveland, 95 total / 94 restricted plus manager, projected completion November 2028. Subsequent October financing binder records financing changes. 3505 Fifth sender link comes from separate City research, not from CTCAC award:
+  - https://website-prod.treasurer.ca.gov/sites/default/files/ctcac/CA-26-454_SR.pdf
+  - https://www.treasurer.ca.gov/sites/default/files/cdlac/CDLAC_October-6-2026_E-Binder.pdf
+- CTCAC 4350 Georgia Street: May 12 2026 CA-26-505 project listing of 111 total units (not interchangeable with IBA 103 excess capacity).
+- CTCAC 4th and Penn: CA-26-524, 75 total / 74 restricted plus manager; May 2026 report projected June 2028 completion. Its 68-unit reported excess capacity measures a different category:
+  - https://www.treasurer.ca.gov/sites/default/files/ctcac/CA-26-524_SR.pdf
+- Operator Urban Coast lists The Leo at 715 15th as a 31-unit building with 29 units for 50% AMI income-qualified renters through SDHC. This is operational corroboration, not proof that the sender from 1200 Front was credited:
+  - https://www.urbancoastproperties.com/find-your-home
 
-## High-priority findings
-- **The Bel**: SDHC's 2026 June opening documentation supports **79 restricted apartments and one manager unit**. Current November 30 correction `COR-001` gives primary SDHC Density Bonus sender scope as **24 Park Summit + 35 The Lindley = 59**. An earlier administrative reconstruction accounts for **71 incoming** (those 59 plus 12 additional) and an 8-own-unit accounting model. Display 59 as the currently SDHC-supported sender scope and 12 as separate administrative reconstruction, with the historical 79-unit arithmetic retained rather than mischaracterized as seven legally reviewed executed allocations.
-- **The Refuge / Amani**: the 41-unit aggregate is represented once. **21 Cleveland/Kanso** directly documented administratively; **14 Flora + Fauna** and **6 Apollo** analytically attributed at stated confidence. Rowyn is superseded. Separate receiver legal-credit and individual occupancy documents.
-- **T-003 Digital-Columbia → 1267 Eleventh**: coordinate pair now internally joined using official SanGIS/SANDAG address-point alias; site and project identity must still be cross-checked against recording/permit lineage.
-- **T-1010 Montezuma → Hobart**: City Resolution R-313815 (December 7, 2021), PDP No. 2487055, identifies **2** off-site units from the 6253–6273 Montezuma Road development at **6204 and 6206 Hobart Street**, PRJ 642574 and building permit 2318052. This is a source-documented relationship; CO and occupancy are separate verification paths.
-- **T-1012 3505 Fifth → 3990 Cleveland**: source-ledger administrative connection. 2026 CTCAC staff report CA-26-454 independently identifies **Promenade Apartments** at 3990 & 3972–3986 Cleveland Avenue as **95 total / 94 restricted / 1 manager**, with May 2026 construction estimate November 2026–November 2028. The CTCAC document **does not independently name 3505 Fifth as sender**; do not attribute sender-specific legal units to that report.
+## Legal and GIS access barriers, explicitly *not exhausted*
+- County Recorder removed online **APN** search December 9, 2024; in-person kiosk still supports it. Online party/document-number index returns metadata, not the executed instrument image; image viewing or copies require account/order or in-person research. The critical `2023-0134728` instrument and all amendment/sender schedule images have not been fetched:
+  https://www.sdarcc.gov/content/arcc/home/divisions/recorder-clerk/recording.html
+- OpenDSD public search: https://opendsd.sandiego.gov/OpenDSD/Web/Approvals/Search
+- City DSD issued/closed daily open-data dataset updated November 30, 2026; the 2026 CSV exports are available but full download/permit-APN join not yet completed:
+  https://data.sandiego.gov/datasets/development-permits/
+- City Housing Element permit service: https://webmaps.sandiego.gov/arcgis/rest/services/Planning/PLN_Housing_ServiceLayers/MapServer/0
+- SanGIS/SANDAG Address Points: https://geo.sandag.org/server/rest/services/Hosted/Address_Points/FeatureServer/0?f=pjson
+- Unretrieved user-authenticated CPRA portal productions: City 26-9030 and 26-9032, SDHC 26-167. Reconcile any new records with existing files, don't ask user to restate resolved findings.
 
-## Evidence and access limitations
-The live site's rendered browser check cannot be certified from the current execution environment: external browser navigation returned `ERR_BLOCKED_BY_ADMINISTRATOR`. GitHub workflow `.github/workflows/current-dashboard-qa.yml` contains desktop/mobile Chromium tests, screenshots and interaction assertions, committed for GitHub CI. A passing run and human visual review **have not yet been observed**.
+## QA
+The source-level public export assertions passed. GitHub Actions runs the desktop/mobile Chromium smoke and screenshot workflow; **do not claim a browser pass until a run reaches success with screenshots reviewed**. The deployment build and the browser test are different checks.
 
-The research database and public-record inquiry remains active. Next specific searches include County Recorder original instruments/amendments, SDHC loan/regulatory agreements, OpenDSD final inspections and occupancy, 2026 address-APN pair confirmation, City CPRA supplement records, and payer-receipt-to-fund disbursement joins. Exhaustion of all available databases or all unknowns has **not** been claimed.
-
-## Primary public sources
-- [SDHC — The Bel grand opening, June 8 2026](https://sdhc.org/news-release/the-bel-grand-opening/)
-- [City of San Diego — Resolution R-313815, Montezuma Road](https://docs.sandiego.gov/council_reso_ordinance/rao2021/r-313815.pdf)
-- [CTCAC/CDLAC — Promenade Apartments CA-26-454 staff report](https://website-prod.treasurer.ca.gov/sites/default/files/ctcac/CA-26-454_SR.pdf)
-- [SanGIS/SANDAG — Address Points feature service](https://geo.sandag.org/server/rest/services/Hosted/Address_Points/FeatureServer/0)
-- [State Treasurer — 2026 TCAC/HCD adopted opportunity map](https://www.treasurer.ca.gov/ctcac/opportunity)
+**Current release is an inspected and synchronized research dataset, not a complete legal instrument acquisition, County Recorder kiosk search, or a certification of citywide permit-to-delivery coverage.**
