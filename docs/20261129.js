@@ -122,8 +122,8 @@ overviewPage=analysisHome;
 /* Source-of-truth research synthesis: November 29 master (65 sheets, 54 relationship rows).
    The November 28 57-row export is retained strictly as a historical drill-down,
    never substituted for the current master. */
-const MASTER_20261129={
- sheets:65,relationships:54,
+const MASTER_20261130={
+ sheets:74,relationships:55,
  bel:{restricted:79,own:8,incoming:71,manager:1,senders:[
  {name:'Park Summit',units:24,id:'P2B-T-001',quality:'Recorded allocation'},
  {name:'The Lindley',units:35,id:'P2B-T-008',quality:'Recorded allocation'},
@@ -139,7 +139,7 @@ const MASTER_20261129={
 };
 function masterChartInfo(title,answer,method){return '<div class="master-chart-title"><div class="micro-label">RESEARCH QUESTION</div><h2>'+esc(title)+'</h2><p>'+answer+'</p></div>'}
 function belDiagram(){
- const b=MASTER_20261129.bel,heights=b.senders.map(x=>x.units*3.75),sum=b.senders.reduce((a,x)=>a+x.units,0),
+ const b=MASTER_20261130.bel,heights=b.senders.map(x=>x.units*3.75),sum=b.senders.reduce((a,x)=>a+x.units,0),
  y0=20,scale=4.2;
  let y=y0;
  const links=b.senders.map((x,i)=>{
@@ -153,23 +153,269 @@ function belDiagram(){
  return '<div class="bel-visual"><div class="bel-senders">'+b.senders.map(x=>'<div class="bel-sender"><span>'+esc(x.name)+'</span><b>'+x.units+'</b></div>').join('')+'</div><div class="bel-canvas"><svg viewBox="0 0 740 480" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bflow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#a6d7d0"/><stop offset="1" stop-color="#b6a892"/></linearGradient></defs><path d="M 15 36 L 740 36" stroke="#556165" stroke-dasharray="2 9" opacity=".6"/>'+links+'</svg><div class="bel-receiver"><span>THE BEL</span><strong>71</strong><small>incoming restricted units</small></div></div></div><div class="bel-bottom"><span>8 units · The Bel’s own CCHS obligation</span><span>71 transferred-in + 8 own = <b>79 restricted</b></span><span>1 manager unit, unrestricted</span></div>';
 }
 function refugeDiagram(){
- const senders=MASTER_20261129.refuge.senders;
+ const senders=MASTER_20261130.refuge.senders;
  return '<div class="refuge-diagram"><div class="refuge-senders">'+senders.map((x,i)=>'<button type="button" class="refuge-sender" data-current-sender="'+esc(x.name)+'"><span class="refuge-number">0'+(i+1)+'</span><span class="refuge-name">'+esc(x.name)+'<small>'+esc(x.quality)+'</small></span><strong>'+x.units+' <small>units</small></strong></button>').join('')+'</div><div class="refuge-links" aria-hidden="true"><svg viewBox="0 0 180 300" preserveAspectRatio="none"><path d="M 0 47 C 88 47, 91 150, 180 150" /><path d="M 0 150 C 88 150, 91 150, 180 150"/><path d="M 0 252 C 88 252, 91 150, 180 150"/></svg></div><div class="refuge-receiver"><span>THE REFUGE / AMANI</span><strong>41</strong><small>reported incoming units</small><span class="residual">Unallocated arithmetic residual <b>0</b></span></div></div>';
 }
 function masterHomepage(){
- const bel=MASTER_20261129.bel, refuge=MASTER_20261129.refuge;
- return '<section class="research-cover"><div class="research-kicker">PERMITTED TO BUILD <span>—</span> SAN DIEGO HOUSING ACCOUNTABILITY</div><div class="research-cover-grid"><div><h1>Where do the affordable homes <em>actually land?</em></h1><p>The obligation starts at one project. The receiving units may be somewhere else. This research follows the money, the legal records, and the geography without confusing a permitted unit with a completed home.</p><div class="research-buttons"><button class="primary-link" data-target="geography">Explore the geography ↗</button><button class="quiet-link" data-target="relationships">Open historical row-level evidence ↗</button></div></div><div class="cover-figure"><span>MASTER RECONCILIATION · 29 NOV 2026</span><strong>54</strong><span>relationship / pathway records</span><div><b>65</b><small>workbook sheets, including evidence, financial and recorder records</small></div></div></div></section>'+
- '<section class="master-section"><div class="section-index">01 / THE BEL</div>'+masterChartInfo('Where did The Bel’s 79 restricted apartments come from?','<strong>All 79 are accounted for:</strong> 71 incoming units attributed to seven origin projects, plus eight of The Bel’s own. The allocation residual is zero; the remaining question concerns sender-specific legal confirmation and occupancy.','')+'<div class="master-viz">'+belDiagram()+'</div><div class="chart-explanation"><div><b>Answer</b><p>Seven sending projects account for the 71 incoming units. Park Summit (24) and The Lindley (35) account for 59 of them. The remaining 12 come from Denizen, 2426 Fourth, and three Mission Village addresses.</p></div><div><b>What this does not establish</b><p>The arithmetic is reconciled. The executed sender-specific instruments and actual occupied-unit allocation require separate verification. The receiver’s grand opening does not prove every assigned unit was occupied.</p></div></div><details class="source-foot"><summary>How the 79 units were reconciled · source and method</summary><p>November 29 master, Findings Register F-03 and Relationship Ledger. 24 + 35 + 4 + 1 + 3 + 2 + 2 = 71 incoming; 71 + 8 own = 79 restricted. The unrestricted manager apartment is excluded. The 2026 SDHC grand-opening report corroborates 79 restricted apartments and one manager unit; sender-level credit is not established by that announcement.</p></details></section>'+
+ const bel=MASTER_20261130.bel, refuge=MASTER_20261130.refuge;
+ return '<section class="research-cover"><div class="research-kicker">PERMITTED TO BUILD <span>—</span> SAN DIEGO HOUSING ACCOUNTABILITY</div><div class="research-cover-grid"><div><h1>Where do the affordable homes <em>actually land?</em></h1><p>The obligation starts at one project. The receiving units may be somewhere else. This research follows the money, the legal records, and the geography without confusing a permitted unit with a completed home.</p><div class="research-buttons"><button class="primary-link" data-target="geography">Explore the geography ↗</button><button class="quiet-link" data-target="relationships">Open historical row-level evidence ↗</button></div></div><div class="cover-figure"><span>MASTER RECONCILIATION · 30 NOV 2026</span><strong>55</strong><span>current query-base / relationship rows</span><div><b>74</b><small>master workbook sheets, including evidence, financial and recorder records</small></div></div></div></section>'+
+ '<section class="master-section"><div class="section-index">01 / THE BEL</div>'+masterChartInfo('Where did The Bel’s 79 restricted apartments come from?','<strong>All 79 are accounted for:</strong> 71 incoming units attributed to seven origin projects, plus eight of The Bel’s own. The allocation residual is zero; the remaining question concerns sender-specific legal confirmation and occupancy.','')+'<div class="master-viz">'+belDiagram()+'</div><div class="chart-explanation"><div><b>Answer</b><p>Seven sending projects account for the 71 incoming units. Park Summit (24) and The Lindley (35) account for 59 of them. The remaining 12 come from Denizen, 2426 Fourth, and three Mission Village addresses.</p></div><div><b>What this does not establish</b><p>The arithmetic is reconciled. The executed sender-specific instruments and actual occupied-unit allocation require separate verification. The receiver’s grand opening does not prove every assigned unit was occupied.</p></div></div><details class="source-foot"><summary>How the 79 units were reconciled · source and method</summary><p>November 30 expanded master, Findings Register F-03 and Relationship Ledger. 24 + 35 + 4 + 1 + 3 + 2 + 2 = 71 incoming; 71 + 8 own = 79 restricted. The unrestricted manager apartment is excluded. The 2026 SDHC grand-opening report corroborates 79 restricted apartments and one manager unit; sender-level credit is not established by that announcement.</p></details></section>'+
  '<section class="master-section"><div class="section-index">02 / THE REFUGE</div>'+masterChartInfo('Which three developments account for the 41 units sent to The Refuge?','<strong>The analytic allocation is complete:</strong> 21 Cleveland/Kanso, 14 Flora + Fauna and six Apollo. Their evidentiary confidence differs. Rowyn is retained only as a superseded historical candidate.','')+'<div class="master-viz">'+refugeDiagram()+'</div><div class="chart-explanation"><div><b>Answer</b><p>The 21 Cleveland units are included in the 41-unit total, not added to it. The other 20 are attributed analytically to Flora + Fauna and Apollo.</p></div><div><b>Evidence boundary</b><p>Cleveland is an administratively documented connection. Flora + Fauna and Apollo remain high-confidence research identifications pending direct receiver-naming executed documents.</p></div></div><details class="source-foot"><summary>How the 41 units were reconciled · source and method</summary><p>November 29 master Findings Register F-01 and F-02; Relationship Ledger P2B-T-005, P2B-T-1009, P2B-T-011 and P2B-T-012; Recorder Evidence 2026-11-29. 21 + 14 + 6 = 41, with no residual. P2B-T-013 (Rowyn) is explicitly superseded as a current sender inference.</p></details></section>'+
  '<section class="master-section master-question-grid"><div><div class="section-index">03 / DELIVERY EVIDENCE</div><h2>Does identifying an allocation prove housing was delivered?</h2><p class="master-standfirst"><strong>No.</strong> An assigned obligation, executed covenant, completed building, and occupied restricted unit are distinct outcomes. A receiving project’s opening demonstrates something different from the legal fulfillment of each sender’s specific allocation.</p><div class="delivery-rail"><div><span>01</span><b>Origin & obligation</b><small>Permit or program record</small></div><div><span>02</span><b>Receiving allocation</b><small>Administrative or executed agreement</small></div><div><span>03</span><b>Building completion</b><small>Opening / certificate evidence</small></div><div><span>04</span><b>Unit occupancy</b><small>Unit-level schedule and verification</small></div></div></div><div class="master-verification"><div class="micro-label">EVIDENCE STATUS IS NOT A PRODUCTION RATE</div><h3>Accounting can be closed while legal or delivery verification remains open.</h3><p>The Bel’s 79-unit composition is arithmetically reconciled and the building opened in June 2026. Individual sender-to-unit legal credit and occupancy are not established by the opening alone.</p><p>The Refuge’s 41-unit sender arithmetic is also reconciled, but the governing instrument evidence differs by sender.</p></div></section>'+
  '<section class="master-section"><div class="section-index">04 / SPATIAL COMPARISON</div><h2>How does the geography change when affordability moves?</h2><p class="master-standfirst">Examine the origin and receiving coordinates, community-plan boundaries, proximity rings, and receiver concentration together. The map draws geographic relationships—not travel routes, transfers proved by proximity, or verified occupancy.</p>'+mapShell()+'</section>'+
- '<div class="master-version-note"><b>Data lineage:</b> The front-page allocation findings come from the 65-sheet <i>Permitted_to_Build_MASTER_Current_2026-11-29.xlsx</i>. The map and searchable row-level export still use the earlier November 28 relationship snapshot and therefore may include superseded historical sender candidates; that secondary layer is not the controlling source for the current allocations. Full master-to-public-export synchronization remains outstanding.</div>';
+ '<div class="master-version-note"><b>Data lineage:</b> The front-page allocations and primary query totals come from the 74-sheet <i>Permitted_to_Build_MASTER_IBA643_PRIORITY_ENTITY_EXPANDED_2026-11-30.xlsx</i>. The map and searchable row-level export still use the earlier November 28 relationship snapshot and therefore may include superseded historical sender candidates; that secondary layer is not the controlling source for the current allocations. Full master-to-public-export synchronization remains outstanding.</div>';
 }
 overviewPage=masterHomepage;
 const masterBind=bindCommon;
 bindCommon=function(){
  masterBind();
  document.querySelectorAll('[data-current-sender]').forEach(x=>x.onclick=()=>{const id=x.dataset.currentSender.includes('Cleveland')?'P2B-T-1009':x.dataset.currentSender.includes('Flora')?'P2B-T-012':'P2B-T-011';goto('relationships',id)});
+};
+
+
+/* December 1 corrective geography: no-key basemaps, stable filter state,
+   source-differentiated status and tract-scale 2026 opportunity context. */
+const OPP_2026_URL='https://services6.arcgis.com/yCArG7wGXGyWLqav/arcgis/rest/services/TCAC_Opportunity_Areas_2026/FeatureServer/2/query';
+let opportunityGeo=null,oppLoadPromise=null,baseLayer=null,geoRender=null,geoMode='core',geoSelection=null;
+const TIER_COLORS={'Highest Resource':'#d0d8ec','High Resource':'#a5b5d3','Moderate Resource':'#798eae','Low Resource':'#536783','High Segregation & Poverty':'#394960','Missing/Insufficient Data':'#424b57'};
+function opportunityTier(f){return String(f?.properties?.oppcat??f?.properties?.OPPCAT??'Missing/Insufficient Data')}
+function loadOpportunity(){
+ if(opportunityGeo)return Promise.resolve(opportunityGeo);
+ if(oppLoadPromise)return oppLoadPromise;
+ const box={xmin:-117.41,ymin:32.58,xmax:-116.85,ymax:33.12,spatialReference:{wkid:4326}};
+ const u=new URL(OPP_2026_URL);u.searchParams.set('where',"county_name='San Diego'");u.searchParams.set('geometry',JSON.stringify(box));u.searchParams.set('geometryType','esriGeometryEnvelope');u.searchParams.set('spatialRel','esriSpatialRelIntersects');u.searchParams.set('outFields','oppcat,county_name');u.searchParams.set('outSR','4326');u.searchParams.set('returnGeometry','true');u.searchParams.set('geometryPrecision','5');u.searchParams.set('maxRecordCountFactor','3');u.searchParams.set('f','geojson');
+ oppLoadPromise=fetch(u.toString()).then(async r=>{if(!r.ok)throw Error('Opportunity GIS service '+r.status);const d=await r.json();if(!d.features||!d.features.length)throw Error('Opportunity GIS service returned no tract polygons');opportunityGeo=d;return d}).catch(e=>{oppLoadPromise=null;throw e});return oppLoadPromise;
+}
+function mapCoverage(){
+ const t=totals().transfer,linked=t.filter(r=>coord(r,'Sender')&&coord(r,'Receiver'));
+ let missingSender=0,missingReceiver=0,missingBoth=0;
+ for(const r of t){const a=!!coord(r,'Sender'),b=!!coord(r,'Receiver');if(a&&b)continue;if(!a&&!b)missingBoth++;else if(!a)missingSender++;else missingReceiver++}
+ return {total:t.length,mapped:linked.length,missingSender,missingReceiver,missingBoth};
+}
+function coveragePanel(){
+ const c=mapCoverage(),pct=c.total?Math.round(c.mapped/c.total*100):0;
+ return '<section class="map-coverage"><div class="map-cover-numbers"><div class="eyebrow">MAP COVERAGE · HISTORICAL NOV 28 EXPORT</div><strong>'+c.mapped+' <span>of '+c.total+'</span></strong><div class="coverage-meter"><span style="width:'+pct+'%"></span></div><p>'+pct+'% of transfer-related rows have a coordinate at each end. Incomplete GIS coverage is not evidence of noncompliance.</p></div><details class="coverage-why"><summary>Why are '+(c.total-c.mapped)+' connections unmapped?</summary><div>Sender coordinate absent: <b>'+c.missingSender+'</b></div><div>Receiver coordinate absent: <b>'+c.missingReceiver+'</b></div><div>Both coordinates absent: <b>'+c.missingBoth+'</b></div><p>These are coordinate-completeness categories. Missing latitude/longitude does not, by itself, prove an unmatched street address.</p><button type="button" class="secondary-button" id="unmapped-ledger">Inspect incomplete connections</button></details></section>'
+}
+const oldMapShell=mapShell;
+mapShell=function(){
+ let s=oldMapShell();
+ s=s.replace('<option value="dark">Dark streets · labels</option>','<option value="dark">Dark · tonal topography (no key)</option>');
+ s=s.replace("toggle('concentration','Receiving-site concentration by community',false)","toggle('opportunity','2026 TCAC/HCD tract opportunity',false)");
+ s=s.replace('<div class="group"><div class="group-title">EVIDENCE FILTER</div>',
+ '<div class="group"><div class="group-title">MAP EXTENT</div><button type="button" id="cluster-view" class="secondary-button">Uptown / North Park</button> <button type="button" id="all-view" class="secondary-button">All mapped locations</button></div><div class="group"><div class="group-title">EVIDENCE FILTER</div>');
+ s=s.replace('<p id="map-count" class="note"></p>','<p id="map-count" class="note" aria-live="polite"></p><p id="opportunity-state" class="note"></p>');
+ s=s.replace('<div class="group"><div class="group-title">READ THE MAP</div>', '<div class="group"><div class="group-title">READ THE MAP</div>');
+ s=s.replace('Zoom changes symbol size moderately without changing underlying geography.','Symbols scale with zoom without recentering or resetting the map.');
+ s=s.replace('<div class="map-layout">',coveragePanel()+'<div class="map-layout">');
+ s=s.replace('<div id="map" role="img"','<div id="map"');
+ s=s.replace('<div class="map-caption" id="map-caption">','<div id="map-legend" class="map-legend"><span>◆ Sending</span><span>● Receiving</span><span class="solid">━━ Relationship documented</span><span class="dashed">┄ Candidate / uncertain</span></div><div class="map-caption" id="map-caption">');
+ return s;
+};
+function distinctEvidence(r){
+ if(r.Relationship_ID==='P2B-T-008'||r.Relationship_ID==='P2B-T-001')return 'verified';
+ return evidence(r);
+}
+function deliveryBadge(r){
+ const s=(r.Delivery_Status||'').toLowerCase();
+ if(/sender-specific|transfer-specific|not verified|not established|not independently|unknown|unverified|pending|not documented|not confirmed/i.test(s)||!s)return 'Unverified';
+ if(/occupied|operating/i.test(s))return 'Site reported operating; sender units unverified';
+ if(/completed|opened/i.test(s))return 'Site completed; allocation unverified';
+ return 'Not independently verified';
+}
+function dualBadges(r){
+ const rel=distinctEvidence(r),name=rel==='verified'?'Verified':rel==='conflicting'?'Conflicting':'Administrative / candidate';
+ return '<div class="dual-status"><span class="status '+(rel==='verified'?'verified':rel==='conflicting'?'conflict':'')+'">Relationship: '+name+'</span><span class="status delivery-unverified">Delivery: '+esc(deliveryBadge(r))+'</span></div>';
+}
+const legacyDetail=detailHtml;
+detailHtml=function(r){
+ let s=legacyDetail(r);
+ s=s.replace(/<span class="status [^"]*">[^<]*<\/span>/,dualBadges(r));
+ s=s.replace('<h3>Audit treatment / conflict</h3>','<h3>Historical audit classification / potential discrepancy</h3>');
+ s=s.replace('</details>','</details><p class="audit-note">Historical classification fields may describe an earlier source coding (including “On-site compliance” in a transfer row). These are not a current reassignment of the sending/receiving relationship. “Li receiver-linked” refers to an earlier receiver-linkage review label, not a separate legal pathway.</p>');
+ if(r.Relationship_ID==='P2B-T-008')s+='<p class="audit-note"><strong>Reconciled finding:</strong> The Lindley’s 35 units are included in The Bel’s 71 incoming units. The 59 total attributed to The Lindley and Park Summit equals 35 + 24; those are not competing totals. Other project-count differences remain distinct from this allocation.</p>';
+ return s;
+};
+const oldLedgerPage=ledgerPage;
+ledgerPage=function(){
+ let s=oldLedgerPage();
+ s=s.replace('Searchable November 28 snapshot.','Historical 57-row November 28 snapshot; the November 30 master holds 55 current query-base rows.');
+ s=s.replace('<th>Evidence</th>','<th>Relationship / delivery evidence</th>');
+ s=s.replace('<th>Audit / limitation</th>','<th>Historical audit category / limitation</th>');
+ s=s.replace('</div><div class="panel wrap">','</div><div class="ledger-lineage">55 = Nov 30 master Query Base relationship/pathway rows · 57 = historical Nov 28 public export rows · 74 = sheets in Nov 30 master. These are different measures, not interchangeable totals.</div><div class="panel wrap">');
+ return s;
+};
+const oldDrawLedger=drawLedger;
+drawLedger=function(q='',type='all'){
+ oldDrawLedger(q,type);
+ document.querySelectorAll('#records tr[data-id]').forEach(tr=>{
+  const r=rows.find(x=>x.Relationship_ID===tr.dataset.id),cells=tr.querySelectorAll('td');
+  if(!r||cells.length<6)return;
+  cells[4].innerHTML=dualBadges(r);
+  const audit=clean(r.Audit_Classification_2026_11_22);
+  cells[5].innerHTML='<span class="small">'+esc(audit==='Li receiver-linked relationship'?'Receiver-linked audit classification (historical)':audit||'No earlier audit category')+'</span>';
+ });
+};
+function mapSource(){
+ return {
+  topographic:{url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',attribution:'Tiles © Esri / contributors',label:'Esri World Topographic Map'},
+  dark:{url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',attribution:'Tiles © Esri / contributors',label:'Dark tonal topographic map (Esri raster)'},
+  imagery:{url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',attribution:'Tiles © Esri / contributors',label:'Esri World Imagery'}
+ }[mapState.basemap]||mapSourceFallback();
+}
+function mapSourceFallback(){return {url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',attribution:'Tiles © Esri / contributors',label:'Esri World Topographic Map'}}
+function pointContext(pt){
+ if(!opportunityGeo)return null;
+ const f=opportunityGeo.features.find(f=>insideFeature(pt,f));
+ return f?opportunityTier(f):null;
+}
+function mapStatusLine(filter){
+ const c=mapCoverage();const subset=totals().transfer.filter(r=>filter==='all'||distinctEvidence(r)===filter);
+ const mapped=subset.filter(r=>coord(r,'Sender')&&coord(r,'Receiver'));
+ return {subset,mapped,label:mapped.length+' of '+subset.length+' selected transfer-related records mapped · '+(subset.length-mapped.length)+' missing one or both coordinate pairs'};
+}
+function drawMap(){
+ if(!$('map')||typeof L==='undefined')return;
+ const tiles=mapSource(), filteredClasses=['flows','senders','receivers','fee','rings','communities','opportunity'];
+ map=L.map('map',{preferCanvas:true,scrollWheelZoom:true,zoomControl:true,zoomSnap:.5,zoomDelta:.5}).setView([32.749,-117.157],13);
+ const tile=L.tileLayer(tiles.url,{attribution:tiles.attribution,maxZoom:19,keepBuffer:3,updateWhenIdle:true,crossOrigin:true}).addTo(map);map.getPane('tilePane').classList.toggle('map-dark-tiles',mapState.basemap==='dark');
+ let siteLayer=L.layerGroup().addTo(map), arcLayer=L.layerGroup().addTo(map), contextLayer=L.layerGroup().addTo(map), ringLayer=L.layerGroup().addTo(map);
+ const draw=()=>{
+  if(!map)return;
+  siteLayer.clearLayers();arcLayer.clearLayers();contextLayer.clearLayers();ringLayer.clearLayers();
+  const selected=mapStatusLine(mapState.filter),found=selected.mapped,g=buildings();
+  const zoom=map.getZoom(),radius=Math.max(3,Math.min(7,3+(zoom-10)*.55));
+  const member=b=>b.records.filter(x=>selected.subset.includes(x));
+  const senders=g.filter(b=>b.side==='Sender'&&member(b).length);
+  const receivers=g.filter(b=>b.side==='Receiver'&&member(b).length);
+  const colorFor=r=>{if(mapState.opportunity&&opportunityGeo){const a=pointContext(coord(r,'Sender')),b=pointContext(coord(r,'Receiver'));const rank={'Low Resource':1,'Moderate Resource':2,'High Resource':3,'Highest Resource':4};if(rank[a]&&rank[b])return rank[b]>rank[a]?'#6edbb8':rank[b]<rank[a]?'#ee9c8d':'#d2d2ce'}const e=distinctEvidence(r);return e==='verified'?'#9fd8cf':e==='conflicting'?'#eea79d':'#e3b67c'};
+  if(mapState.flows)for(const r of found){
+    const a=coord(r,'Sender'),b=coord(r,'Receiver'),unitCount=num(r.Units_Transferred);
+    let weight=unitCount===null?1.6:Math.min(6,1.6+Math.sqrt(Math.max(0,unitCount))*.52);
+    const style={color:colorFor(r),weight,opacity:.8,dashArray:distinctEvidence(r)==='verified'?null:'6 6'};
+    const line=L.polyline([a,b],style).addTo(arcLayer);
+    line.bindTooltip(esc(r.Relationship_ID)+' · '+esc(unitCount===null?'Individual units unknown':unitCount+' units')+' · '+esc(r.Evidence_Status));
+    line.on('click',()=>{focus=r.Relationship_ID;showGeoDetail(r)});
+    const tangent=[b[0]-a[0],(b[1]-a[1])*Math.cos(b[0]*Math.PI/180)];
+    const length=Math.hypot(...tangent)||1,angle=Math.atan2(tangent[1],tangent[0])*180/Math.PI;
+    // Screen bearing is computed from projected map pixels, preserving visual direction under zoom.
+    const pa=map.latLngToLayerPoint(a),pb=map.latLngToLayerPoint(b),rad=Math.atan2(pb.y-pa.y,pb.x-pa.x);
+    const end=L.latLng(pb.y===pa.y?b:map.layerPointToLatLng([pa.x+(pb.x-pa.x)*.88,pa.y+(pb.y-pa.y)*.88]));
+    const isMapPt=Array.isArray(end)?end:L.latLng(end);
+    const p=map.layerPointToLatLng([pa.x+(pb.x-pa.x)*.87,pa.y+(pb.y-pa.y)*.87]);
+    const dir=rad*180/Math.PI+90;
+    L.marker(p,{interactive:false,icon:L.divIcon({className:'flow-arrow',html:'<span style="transform:rotate('+dir+'deg);color:'+colorFor(r)+'">▲</span>',iconSize:[12,12],iconAnchor:[6,6]})}).addTo(arcLayer);
+  }
+  const showSite=(b,receiver)=>{
+   const n=member(b).length,c=receiver?'#93d6ce':'#e2b279';
+   const mark=receiver?L.circleMarker(b.point,{radius:radius+1,weight:1.5,fillColor:c,color:'#182023',fillOpacity:.95}):L.marker(b.point,{icon:L.divIcon({className:'sender-icon',iconSize:[radius*3,radius*3],iconAnchor:[radius*1.5,radius*1.5],html:'<span class="sender-diamond" style="width:'+(radius*1.6)+'px;height:'+(radius*1.6)+'px;background:'+c+'"></span>'})});
+   mark.addTo(siteLayer).bindTooltip(esc(b.name)+' · '+n+' associated record(s)').on('click',()=>{
+     const set=member(b),r=set[0];if(!r)return;
+     $('geo-detail').innerHTML='<div class="eyebrow">'+(receiver?'RECEIVING SITE':'ORIGIN SITE')+' · '+n+' ASSOCIATED RELATIONSHIP(S)</div><h2>'+esc(b.name)+'</h2>'+
+      '<p class="note">All links to this location, deduplicated as one site:</p><div class="site-pathways">'+set.map(x=>'<button type="button" data-site-record="'+esc(x.Relationship_ID)+'">'+esc(x.Relationship_ID)+' · '+esc(name(x,receiver?'Sender':'Receiver'))+' · '+esc(unit(x))+'</button>').join('')+'</div>'+dualBadges(r);
+     document.querySelectorAll('[data-site-record]').forEach(el=>el.onclick=()=>{const row=rows.find(x=>x.Relationship_ID===el.dataset.siteRecord);if(row)showGeoDetail(row)});
+   });
+  };
+  if(mapState.receivers)receivers.forEach(b=>showSite(b,true));
+  if(mapState.senders)senders.forEach(b=>showSite(b,false));
+  if(mapState.fee)rows.filter(isFee).forEach(r=>{const p=coord(r,'Sender')||coord(r,'Receiver');if(p)L.circleMarker(p,{radius:3,weight:1,color:'#aaa1dc',fillOpacity:.6}).addTo(siteLayer).on('click',()=>showGeoDetail(r))});
+  if(mapState.rings)receivers.forEach(b=>[1,3].forEach(km=>L.circle(b.point,{radius:1000*km,color:'#d5c19e',dashArray:'4 7',weight:1,fillOpacity:0,interactive:false}).addTo(ringLayer)));
+  if(mapState.communities&&community)L.geoJSON(community,{style:{color:'#e2e4e0',weight:1,fillOpacity:.012,opacity:.45},onEachFeature:(f,l)=>l.bindTooltip(esc(featureName(f)))}).addTo(contextLayer);
+  if(mapState.opportunity&&opportunityGeo){
+    L.geoJSON(opportunityGeo,{style:f=>({color:'#bec6d3',weight:.4,opacity:.45,fillColor:TIER_COLORS[opportunityTier(f)]||'#424b57',fillOpacity:.43}),onEachFeature:(f,l)=>l.bindTooltip(esc(opportunityTier(f))+' · 2026 TCAC/HCD opportunity category')}).addTo(contextLayer);
+    contextLayer.eachLayer(l=>l.bringToBack?.());siteLayer.eachLayer(l=>l.bringToFront?.());arcLayer.eachLayer(l=>l.bringToFront?.());
+    const categorized=found.map(r=>({r,a:pointContext(coord(r,'Sender')),b:pointContext(coord(r,'Receiver'))})).filter(o=>o.a&&o.b);
+    const directions=categorized.map(o=>o.a+' → '+o.b);
+    $('opportunity-state').textContent=categorized.length+' mapped pairs have both 2026 tract categories. Opportunity is context, not delivery. '+(categorized.length?'Examples: '+directions.slice(0,2).join('; '):'');
+  }else $('opportunity-state').textContent=mapState.opportunity?'Loading tract context…':'';
+  $('map-count').textContent=selected.label;
+  $('map-caption').textContent=mapSource().label+' · '+found.length+' connections shown · '+receivers.length+' unique receiving sites · straight lines are not routes; counts reflect current filter.';
+ };
+ let isDrawing=false;
+ const safeDraw=()=>{if(!isDrawing){isDrawing=true;try{draw()}finally{isDrawing=false}}};
+ map.on('zoomend',safeDraw);
+ $('basemap').value=mapState.basemap;$('evidencefilter').value=mapState.filter;
+ $('basemap').onchange=e=>{
+  mapState.basemap=e.target.value;map.getPane('tilePane').classList.toggle('map-dark-tiles',mapState.basemap==='dark');const source=mapSource();tile.setUrl(source.url);tile.options.attribution=source.attribution;const attr=map.attributionControl;attr.removeAttribution(attr._attributions?Object.keys(attr._attributions)[0]:'');attr.addAttribution(source.attribution);safeDraw();
+ };
+ $('evidencefilter').onchange=e=>{mapState.filter=e.target.value;safeDraw()};
+ document.querySelectorAll('[data-layer]').forEach(el=>{
+  if(el.dataset.layer==='concentration'){el.closest('label').remove();return}
+  if(el.dataset.layer==='opportunity')el.checked=!!mapState.opportunity;
+  else el.checked=!!mapState[el.dataset.layer];
+  el.onchange=async e=>{
+    mapState[e.target.dataset.layer]=e.target.checked;
+    if(e.target.dataset.layer==='opportunity'&&e.target.checked){
+      $('opportunity-state').textContent='Loading 2026 census-tract opportunity polygons…';
+      try{await loadOpportunity()}catch(ex){mapState.opportunity=false;e.target.checked=false;$('opportunity-state').textContent='Tract service unavailable: '+ex.message+'. No tier values were inferred.'}
+    }
+    safeDraw();
+  };
+ });
+ $('cluster-view').onclick=()=>map.setView([32.745,-117.158],13,{animate:false});
+ $('all-view').onclick=()=>{const pts=mapStatusLine(mapState.filter).mapped.flatMap(r=>[coord(r,'Sender'),coord(r,'Receiver')]);if(pts.length)map.fitBounds(pts,{padding:[45,45],maxZoom:13,animate:false})};
+ const unmapped=$('unmapped-ledger');if(unmapped)unmapped.onclick=()=>{ledgerOnlyUnmapped=true;goto('relationships');const q=$('search');if(q){q.value='';drawLedger('','transfer')}};
+ tile.on('tileerror',()=>{const note=$('map-caption');if(note&&!note.textContent.includes('tile'))note.textContent+=' · Basemap tile unavailable; other layers remain independently selectable.'});
+ safeDraw();
+ const chosen=rows.find(r=>r.Relationship_ID===focus);if(chosen)$('geo-detail').innerHTML=detailHtml(chosen);
+}
+const oldBelDiagram=belDiagram;
+belDiagram=function(){
+ const b=MASTER_20261130.bel,total=b.own+b.incoming;
+ return '<div class="bel-reconciled"><div class="bel-total"><strong>79</strong><span>restricted apartments reconciled</span></div><div class="stacked-bel" role="img" aria-label="The Bel 79 restricted apartments: 24 Park Summit, 35 Lindley, 4 Denizen, 1 at 2426 Fourth, 3 and 2 and 2 from Mission Village sites, and 8 own units">'+b.senders.map((r,i)=>'<span class="bel-segment bel-'+i+'" style="flex:'+r.units+'" title="'+esc(r.name)+': '+r.units+' units">'+(r.units>=4?r.units:'')+'</span>').join('')+'<span class="bel-segment bel-own" style="flex:'+b.own+'">'+b.own+'</span></div><div class="bel-stacked-key">'+b.senders.map((r,i)=>'<div><span class="bel-key-dot bel-'+i+'"></span><span>'+esc(r.name)+'</span><strong>'+r.units+'</strong></div>').join('')+'<div><span class="bel-key-dot bel-own"></span><span>The Bel · own obligation</span><strong>8</strong></div></div><div class="bel-total-rail"><b>71 incoming</b><b>8 own</b><b>0 arithmetic residual</b><span>Manager unit separate</span></div></div>';
+};
+
+
+const MASTER_QUERY_20261130={
+  queryRows:55,primaryRelationships:12,units:173,classifiedUnits:91,
+  higher:57,same:24,lower:10,unclassifiedUnits:82,
+  source:'Query Base 2026-11-30; 74-sheet expanded research master'
+};
+function sourceQuestion(){
+ const d=MASTER_QUERY_20261130;
+ return '<section class="master-section opportunity-story"><div class="section-index">04 / OPPORTUNITY CHANGE</div><h2>Do documented off-site units move toward higher-opportunity areas?</h2><p class="master-standfirst"><strong>In the current comparable subset, yes for 57 units.</strong> Of 173 quantified current primary relationship units, 91 have comparable origin and receiver resource classifications: 57 are associated with an improvement, 24 stay within the same category, and 10 indicate a reduction. The remaining 82 are not classified comparably and must not be treated as unchanged.</p><div class="opp-numbers"><div><span>PRIMARY QUANTIFIED UNITS</span><strong>173</strong><small>12 current primary relationship rows; includes 2 rows without quantified units</small></div><div><span>COMPARABLE OPPORTUNITY CLASSIFICATION</span><strong>91</strong><small>52.6% of the 173 units</small></div><div><span>WITHOUT A COMPARABLE OPPORTUNITY PAIR</span><strong>82</strong><small>Do not infer direction</small></div></div><div class="opp-bars" role="img" aria-label="Of 91 comparable units 57 improve in resource classification, 24 stay the same, and 10 decline"><div style="flex:57" class="opp-positive"><b>57</b><span>Higher tier</span></div><div style="flex:24" class="opp-neutral"><b>24</b><span>Same tier</span></div><div style="flex:10" class="opp-negative"><b>10</b><span>Lower tier</span></div></div><p class="note">This describes classified allocated units, not completed or occupied housing. The November 30 workbook carries a research opportunity crosswalk; the new interactive 2026 TCAC/HCD tract layer is provided separately and must not be presumed to validate every historical classification.</p><details class="source-foot"><summary>Definitions, classifications and limitations</summary><p>Latest available 74-sheet integrated master, Query Base 2026-11-30 and executive analysis of November 30: 173 quantified units in current primary transfer query (12 relationship rows); 91 units comparable on the existing opportunity crosswalk. Improvement: 22 Quince → Ladera and 35 Lindley → The Bel. Same tier: 24 Park Summit → The Bel. Decline: 10 Twain → ShoreLINE. The other 82 allocated units lack comparable pairs in that analysis. Classification vintage, geocoding joins and sender parcel identity require row-level validation against the adopted 2026 CTCAC/HCD map before these figures can be called a finalized 2026 classification.</p></details></section>'
+}
+const masterHomeBeforeOpportunity=masterHomepage;
+masterHomepage=function(){
+ let html=masterHomeBeforeOpportunity();
+ const anchor='<section class="master-section"><div class="section-index">04 / SPATIAL COMPARISON</div>';
+ html=html.replace(anchor,sourceQuestion()+anchor.replace('04 / SPATIAL','05 / SPATIAL'));
+ return html;
+};
+const masterMethodsPrior=methodsPage;
+methodsPage=function(){
+ return '<section class="ledger-lineage"><strong>Current master:</strong> 74-sheet expanded workbook dated November 30, 2026, with 55 Query Base rows, 12 current primary relationships and 173 quantified primary units. <strong>Historical interactive export:</strong> 57 rows dated November 28, not fully resynchronized. They are different universes. Opportunity classifications shown in the homepage derive from the November 30 query base; tract overlay uses the adopted 2026 data and may have different GIS joins.</section>'+masterMethodsPrior();
+};
+let ledgerOnlyUnmapped=false;
+const drillLedger=drawLedger;
+drawLedger=function(q='',type='all'){
+ drillLedger(q,type);
+ const filter=$('evidence-drill'),recv=$('receiver-drill'),unmapped=$('unmapped-drill');
+ let shown=0;
+ document.querySelectorAll('#records tr[data-id]').forEach(tr=>{
+  const r=rows.find(x=>x.Relationship_ID===tr.dataset.id);
+  if(!r)return;
+  const hide=(filter&&filter.value!=='all'&&distinctEvidence(r)!==filter.value)||(recv&&recv.value!=='all'&&name(r,'Receiver')!==recv.value)||
+  ((unmapped?.checked||ledgerOnlyUnmapped)&&(!isTransfer(r)||coord(r,'Sender')&&coord(r,'Receiver')));
+  tr.hidden=!!hide;
+  if(!hide)shown++;
+ });
+ const res=$('results');if(res)res.textContent=shown+' shown of '+rows.length+' historical records';
+};
+const priorLedgerPageEnhanced=ledgerPage;
+ledgerPage=function(){
+ let html=priorLedgerPageEnhanced();
+ html=html.replace('<span id="results" class="small"></span>',
+ '<select id="evidence-drill" aria-label="Relationship evidence filter"><option value="all">All relationship evidence</option><option value="verified">Verified</option><option value="unverified">Administrative / candidate</option><option value="conflicting">Conflicting</option></select><select id="receiver-drill" aria-label="Receiving site filter"><option value="all">All receiving sites</option>'+[...new Set(rows.filter(isTransfer).map(r=>name(r,'Receiver')))].sort().map(n=>'<option>'+esc(n)+'</option>').join('')+'</select><label class="ledger-check"><input type="checkbox" id="unmapped-drill" '+(ledgerOnlyUnmapped?'checked':'')+'> Missing map coordinate(s)</label><span id="results" class="small"></span>');
+ return html;
+};
+overviewPage=masterHomepage;
+const bindForLedger=bindCommon;
+bindCommon=function(){
+ bindForLedger();
+ for(const id of ['evidence-drill','receiver-drill','unmapped-drill']){
+  const el=$(id);
+  if(el)el.onchange=()=>{if(id==='unmapped-drill')ledgerOnlyUnmapped=el.checked;drawLedger($('search')?.value||'',$('typefilter')?.value||'all')};
+ }
 };
 
 (async function init(){try{const response=await fetch(CSV,{cache:'no-store'});if(!response.ok)throw Error('Audited ledger CSV could not load');rows=parseCsv(await response.text());if(!rows.length)throw Error('No ledger rows parsed');let p=new URLSearchParams(location.search);tab=tabs.some(t=>t[0]===p.get('tab'))?p.get('tab'):'overview';try{const f=JSON.parse(p.get('focus')||'{}');if(rows.some(x=>x.Relationship_ID===f.relationshipId))focus=f.relationshipId}catch{}try{const r=await fetch('./communities.json.gz');if(r.ok&&typeof DecompressionStream!=='undefined')community=JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text())}catch(e){console.warn('Community overlay unavailable:',e)}render();document.body.dataset.ready='true'}catch(e){$('app').innerHTML='<div class="panel error"><h2>Unable to load ledger</h2><p>'+esc(e.message)+'</p></div>'}})();
