@@ -60,7 +60,7 @@ function insideRing(point,ring){let x=point[1],y=point[0],hit=false;for(let i=0,
 function insideFeature(pt,feature){return polygons(feature.geometry).some(poly=>poly[0]&&insideRing(pt,poly[0])&&!poly.slice(1).some(hole=>insideRing(pt,hole)))}
 function resetLayer(name){if(activeLayers[name]){map.removeLayer(activeLayers[name]);delete activeLayers[name]}}
 function featureName(f){return f.properties?.name||f.properties?.NAME||f.properties?.community||'Community area'}
-function drawMap(){if(!$('map')||typeof L==='undefined')return;$('basemap').value=mapState.basemap;map=L.map('map',{preferCanvas:true,zoomControl:true,scrollWheelZoom:true}).setView([32.77,-117.15],12);const bounds=[];for(const b of buildings())bounds.push(b.point);if(bounds.length)map.fitBounds(bounds,{padding:[38,38],maxZoom:12,animate:false});let topoLayer;const render=()=>{if(!map)return;const source=tileSources[mapState.basemap]||tileSources.topographic;if(topoLayer)map.removeLayer(topoLayer);topoLayer=L.tileLayer(source.url,{attribution:source.attribution,maxZoom:source.maxZoom}).addTo(map);topoLayer.bringToBack();for(const n of ['flows','senders','receivers','fee','rings','communities','concentration'])resetLayer(n);const filtered=rows.filter(r=>isTransfer(r)&&(mapState.filter==='all'||evidence(r)===mapState.filter));mapRows=filtered;const groups=buildings();const receivers=groups.filter(g=>g.side==='Receiver'&&g.records.some(r=>filtered.includes(r))),senders=groups.filter(g=>g.side==='Sender'&&g.records.some(r=>filtered.includes(r)));const ratio=map.getZoom();const radius=Math.max(3.4,Math.min(8.5,3.4+(ratio-9)*.68));const pointLayer=(records,receiver)=>{const group=L.layerGroup();records.forEach(b=>{const idList=b.records.filter(x=>filtered.includes(x));const col=receiver?palettes.receiver:palettes.sender;const popup='<strong>'+esc(b.name)+'</strong><div>'+esc(b.side)+' · '+idList.length+' associated pathway(s)</div><div class="small">'+idList.map(r=>esc(r.Relationship_ID)).join(' · ')+'</div>';const size=Math.round(2*(radius+1.6));const p=receiver?L.circleMarker(b.point,{radius:radius+1.4,fillColor:col,fillOpacity:.92,color:'#101517',weight:1.3}).addTo(group):L.marker(b.point,{icon:L.divIcon({className:'sender-icon',iconSize:[size,size],iconAnchor:[size/2,size/2],html:'<span class="sender-diamond" style="width:'+Math.round(size*.68)+'px;height:'+Math.round(size*.68)+'px;background:'+col+'"></span>'})}).addTo(group);p.bindTooltip(esc(b.name)+' · '+idList.length+' record(s)');p.bindPopup(popup);p.on('click',()=>{const first=idList[0];if(first){focus=first.Relationship_ID;showGeoDetail(first)}})});return group};
+function drawMap(){if(!$('map')||typeof L==='undefined')return;$('basemap').value=mapState.basemap;map=L.map('map',{preferCanvas:true,zoomControl:true,scrollWheelZoom:true}).setView([32.77,-117.15],12);const bounds=[];for(const b of buildings())bounds.push(b.point);if(bounds.length)map.fitBounds(bounds,{padding:[38,38],maxZoom:12,animate:false});let topoLayer;const render=()=>{if(!map)return;const source=tileSources[mapState.basemap]||tileSources.topographic;if(topoLayer)map.removeLayer(topoLayer);topoLayer=L.tileLayer(source.url,{attribution:source.attribution,maxZoom:source.maxZoom}).addTo(map);topoLayer.bringToBack();for(const n of ['flows','senders','receivers','fee','rings','communities','concentration'])resetLayer(n);const filtered=currentMapRows().filter(r=>mapState.filter==='all'||distinctEvidence(r)===mapState.filter);mapRows=filtered;const groups=buildings();const receivers=groups.filter(g=>g.side==='Receiver'&&g.records.some(r=>filtered.includes(r))),senders=groups.filter(g=>g.side==='Sender'&&g.records.some(r=>filtered.includes(r)));const ratio=map.getZoom();const radius=Math.max(3.4,Math.min(8.5,3.4+(ratio-9)*.68));const pointLayer=(records,receiver)=>{const group=L.layerGroup();records.forEach(b=>{const idList=b.records.filter(x=>filtered.includes(x));const col=receiver?palettes.receiver:palettes.sender;const popup='<strong>'+esc(b.name)+'</strong><div>'+esc(b.side)+' · '+idList.length+' associated pathway(s)</div><div class="small">'+idList.map(r=>esc(r.Relationship_ID)).join(' · ')+'</div>';const size=Math.round(2*(radius+1.6));const p=receiver?L.circleMarker(b.point,{radius:radius+1.4,fillColor:col,fillOpacity:.92,color:'#101517',weight:1.3}).addTo(group):L.marker(b.point,{icon:L.divIcon({className:'sender-icon',iconSize:[size,size],iconAnchor:[size/2,size/2],html:'<span class="sender-diamond" style="width:'+Math.round(size*.68)+'px;height:'+Math.round(size*.68)+'px;background:'+col+'"></span>'})}).addTo(group);p.bindTooltip(esc(b.name)+' · '+idList.length+' record(s)');p.bindPopup(popup);p.on('click',()=>{const first=idList[0];if(first){focus=first.Relationship_ID;showGeoDetail(first)}})});return group};
  if(mapState.flows){const lyr=L.layerGroup();filtered.forEach(r=>{const a=coord(r,'Sender'),b=coord(r,'Receiver');if(!a||!b)return;const line=L.polyline([a,b],{color:evidence(r)==='verified'?palettes.verified:evidence(r)==='conflicting'?palettes.conflicting:palettes.unverified,weight:r.Relationship_ID===focus?3:1.7,opacity:r.Relationship_ID===focus?.95:.65,dashArray:evidence(r)==='verified'?null:'5 5'}).addTo(lyr);line.on('click',()=>{focus=r.Relationship_ID;showGeoDetail(r)});line.bindTooltip(esc(r.Relationship_ID)+' · '+esc(name(r,'Sender'))+' → '+esc(name(r,'Receiver'))+' · '+distance(a,b).toFixed(2)+' km straight-line')});activeLayers.flows=lyr.addTo(map)}
  if(mapState.senders)activeLayers.senders=pointLayer(senders,false).addTo(map);
  if(mapState.receivers)activeLayers.receivers=pointLayer(receivers,true).addTo(map);
@@ -328,7 +328,7 @@ function drawMap(){
     $('opportunity-state').textContent=categorized.length+' mapped pairs have both 2026 tract categories. Opportunity is context, not delivery. '+(categorized.length?'Examples: '+directions.slice(0,2).join('; '):'');
   }else $('opportunity-state').textContent=mapState.opportunity?'Loading tract context…':'';
   $('map-count').textContent=selected.label;
-  $('map-caption').textContent=mapSource().label+' · '+found.length+' connections shown · '+receivers.length+' unique receiving sites · straight lines are not routes; counts reflect current filter.';
+  $('map-caption').textContent=mapSource().label+' · '+found.length+' current & analytically inferred connections shown · '+receivers.length+' unique receiving sites · straight lines are not routes; counts reflect current filter.';
  };
  let isDrawing=false;
  const safeDraw=()=>{if(!isDrawing){isDrawing=true;try{draw()}finally{isDrawing=false}}};
@@ -356,7 +356,7 @@ function drawMap(){
  const unmapped=$('unmapped-ledger');if(unmapped)unmapped.onclick=()=>{ledgerOnlyUnmapped=true;goto('relationships');const q=$('search');if(q){q.value='';drawLedger('','transfer')}};
  tile.on('tileerror',()=>{const note=$('map-caption');if(note&&!note.textContent.includes('tile'))note.textContent+=' · Basemap tile unavailable; other layers remain independently selectable.'});
  safeDraw();
- const chosen=rows.find(r=>r.Relationship_ID===focus);if(chosen)$('geo-detail').innerHTML=detailHtml(chosen);
+ const chosen=currentMapRows().find(r=>r.Relationship_ID===focus);if(chosen)$('geo-detail').innerHTML=detailHtml(chosen);
 }
 const oldBelDiagram=belDiagram;
 belDiagram=function(){
@@ -417,5 +417,85 @@ bindCommon=function(){
   if(el)el.onchange=()=>{if(id==='unmapped-drill')ledgerOnlyUnmapped=el.checked;drawLedger($('search')?.value||'',$('typefilter')?.value||'all')};
  }
 };
+
+
+/* Current November 30 primary query and December 1 geography correction.
+   Do not confuse the historical 57-row CSV with the controlling 55-row query base. */
+const CURRENT_PRIMARY_20261130=[
+['P2B-T-001','Park Summit','The Bel',24,32.7406387,-117.159756,32.7490441,-117.1571245,'Verified'],
+['P2B-T-004','Twain Avenue sender','ShoreLINE',10,32.7422706,-117.180823,32.7809443,-117.0976246,'Verified'],
+['P2B-T-003','Digital-Columbia & A TMW','1267 Eleventh Avenue',15,32.7184585,-117.1676514,null,null,'Verified'],
+['P2B-T-006','Quince Apartments','Ladera',22,32.7385668,-117.1618923,32.916377,-117.1117945,'Verified'],
+['P2B-T-008','The Lindley','The Bel',35,32.7193573,-117.1671165,32.7490441,-117.1571245,'Verified'],
+['P2B-T-009','9040 Friars Road','Ladera',10,null,null,32.916377,-117.1117945,'Documented administrative link'],
+['P2B-T-010','4016 Third','Ladera',13,null,null,32.916377,-117.1117945,'Documented administrative link'],
+['P2B-T-1009','3930 Cleveland Avenue','The Refuge',21,null,null,null,null,'Verified — direct DSD administrative link'],
+['P2B-T-1010','6253 Montezuma','6204 / 6206 Hobart Street',2,null,null,null,null,'Confirmed by City entitlement; receiver address disputed'],
+['P2B-T-1011','Terrasini','Terrasini',21,null,null,null,null,'Documented administrative relationship'],
+['P2B-T-1012','3505 Fifth Avenue','3990 Cleveland Avenue',null,null,null,null,null,'Documented administrative relationship; units not yet quantified'],
+['P2B-T-1016','1200 Front Street','715 15th Street',null,null,null,null,null,'Documented administrative note; units not yet quantified']
+];
+const CURRENT_INFERRED_20261130=[
+ ['P2B-T-011','Apollo','The Refuge / Amani',32.7357064,-117.1610850,32.745881,-117.1298285,'Inferred — very high confidence',6],
+ ['P2B-T-012','Flora + Fauna','The Refuge / Amani',32.7280461,-117.1608094,32.745881,-117.1298285,'Inferred — high confidence',14]
+];
+function currentPrimaryMapRows(){
+ return CURRENT_PRIMARY_20261130.map(d=>{
+ const old=rows.find(r=>r.Relationship_ID===d[0])||{};
+ return {...old,Relationship_ID:d[0],Record_Type:'Transfer relationship · current primary query',Sender_Project_Name:d[1],Receiver_Project_Name:d[2],Units_Transferred:d[3]==null?'':String(d[3]),Sender_Latitude:d[4]??'',Sender_Longitude:d[5]??'',Receiver_Latitude:d[6]??'',Receiver_Longitude:d[7]??'',Evidence_Status:d[8],Current_Primary_Query:true};
+ });
+}
+function currentMapRows(){
+ return [...currentPrimaryMapRows(),...CURRENT_INFERRED_20261130.map(d=>{
+ const old=rows.find(r=>r.Relationship_ID===d[0])||{};
+ return {...old,Relationship_ID:d[0],Record_Type:'Research-inferred sender · not current primary query',Sender_Project_Name:d[1],Receiver_Project_Name:d[2],Sender_Latitude:d[3],Sender_Longitude:d[4],Receiver_Latitude:d[5],Receiver_Longitude:d[6],Evidence_Status:d[7],Units_Transferred:'',Analytical_Unit_Attribution:d[8],Current_Primary_Query:false};
+ })];
+}
+function researchLabel(r){return r.Analytical_Unit_Attribution!=null?r.Analytical_Unit_Attribution+' analytically attributed units; executed credit unverified':unit(r)}
+const oldGeoBuildings=buildings;
+buildings=function(){
+ const m=new Map();
+ for(const r of currentMapRows())for(const side of ['Sender','Receiver']){
+ const pt=coord(r,side);if(!pt)continue;
+ const key=side+'|'+groupKey(r,side);if(!m.has(key))m.set(key,{point:pt,side,name:name(r,side),records:[]});m.get(key).records.push(r)
+ }
+ return [...m.values()];
+};
+mapCoverage=function(){
+ const t=currentPrimaryMapRows(),linked=t.filter(r=>coord(r,'Sender')&&coord(r,'Receiver'));
+ let missingSender=0,missingReceiver=0,missingBoth=0;
+ for(const r of t){const a=!!coord(r,'Sender'),b=!!coord(r,'Receiver');if(a&&b)continue;if(!a&&!b)missingBoth++;else if(!a)missingSender++;else missingReceiver++}
+ return {total:t.length,mapped:linked.length,missingSender,missingReceiver,missingBoth}
+};
+mapStatusLine=function(filter){
+ const subset=currentMapRows().filter(r=>filter==='all'||distinctEvidence(r)===filter);
+ const mapped=subset.filter(r=>coord(r,'Sender')&&coord(r,'Receiver'));
+ return {subset,mapped,label:mapped.length+' of '+subset.length+' selected current primary + research-inferred links mapped. Primary coverage: '+mapCoverage().mapped+' of '+mapCoverage().total+'. '+(subset.length-mapped.length)+' selected rows lack one/both coordinates.'};
+};
+const oldCoveragePanel=coveragePanel;
+coveragePanel=function(){
+ const s=oldCoveragePanel();
+ return s.replace('HISTORICAL NOV 28 EXPORT','NOV 30 CURRENT PRIMARY QUERY').replace('transfer-related rows have a coordinate at each end','primary transfer relationships have a coordinate at each end').replace('</section>','<p class="coverage-context">Additional mapped research inferences: Apollo (6) and Flora + Fauna (14). Rowyn is superseded and is not drawn. Cleveland/Kanso 21 is accounted for but lacks a verified coordinate pair in the current master.</p></section>');
+};
+const previousMapShellCurrent=mapShell;
+mapShell=function(){
+ return previousMapShellCurrent().replace('the existing municipal geography','the municipal geography').replace('All transfer evidence','Current primary + research senders');
+};
+const trackData=[
+ {name:'The Bel',total:79,incoming:71,own:8,stage:'Completed / opened June 2026',occupied:'Exact sender-linked occupancy not established',confidence:'Seven origins reconciled arithmetically'},
+ {name:'The Refuge / Amani',total:77,incoming:41,own:3,stage:'Opening / CO not independently verified',occupied:'No sender-level occupied-unit count established',confidence:'21 documented administrative + 14 / 6 inferred'},
+ {name:'Ladera',total:89,incoming:45,own:null,stage:'No completion proof from administrative links',occupied:'Not verified',confidence:'22 Quince + 10 Friars + 13 Third reported; legal schedule pending'},
+ {name:'ShoreLINE',total:124,incoming:10,own:null,stage:'Completed / operating reported',occupied:'Individual sender unit occupancy not established',confidence:'Twain administrative relationship'}
+];
+function deliveryTracker(){
+ return '<section class="master-section"><div class="section-index">04 / RECEIVING-SITE FULFILLMENT</div><h2>Do credited obligations correspond to completed, occupied housing?</h2><p class="master-standfirst"><strong>Not necessarily.</strong> The quantified receiving inventory and the verified delivery stage are different denominators. A “not verified” occupancy finding does not mean zero residents.</p><div class="receiver-tracker">'+trackData.map(x=>'<article><div class="tracker-heading"><h3>'+esc(x.name)+'</h3><span class="status delivery-unverified">'+esc(x.stage)+'</span></div><div class="tracker-metrics"><div><strong>'+x.total+'</strong><span>Restricted apartments at receiver</span></div><div><strong>'+x.incoming+'</strong><span>Referenced / attributed incoming units</span></div></div><div class="tracker-bars"><span style="width:'+Math.min(100,100*x.incoming/x.total)+'%"></span></div><p>'+esc(x.confidence)+'</p><p class="tracker-occupancy"><b>Occupancy verification:</b> '+esc(x.occupied)+'</p></article>').join('')+'</div><details class="source-foot"><summary>Receiver totals and limits</summary><p>November 30 expanded master, Receiver Concentration and Fulfillment Status. The Bel 79 restricted / 71 incoming / 8 own (manager separate). The Refuge 77 restricted / 41 incoming / 3 own (remaining restricted capacity is not automatically another sender). Ladera 89 restricted / 45 administratively referenced incoming. ShoreLINE 124 restricted / 10 referenced Twain units. The bars show referenced incoming divided by restricted site inventory; the ratio is not an occupancy or delivery percentage.</p></details></section>'
+}
+const masterHomeWithCurrentGeo=masterHomepage;
+masterHomepage=function(){
+ const s=masterHomeWithCurrentGeo();
+ const anchor='<section class="master-section"><div class="section-index">05 / SPATIAL COMPARISON</div>';
+ return s.replace(anchor,deliveryTracker()+anchor.replace('05 / SPATIAL','06 / SPATIAL'));
+};
+overviewPage=masterHomepage;
 
 (async function init(){try{const response=await fetch(CSV,{cache:'no-store'});if(!response.ok)throw Error('Audited ledger CSV could not load');rows=parseCsv(await response.text());if(!rows.length)throw Error('No ledger rows parsed');let p=new URLSearchParams(location.search);tab=tabs.some(t=>t[0]===p.get('tab'))?p.get('tab'):'overview';try{const f=JSON.parse(p.get('focus')||'{}');if(rows.some(x=>x.Relationship_ID===f.relationshipId))focus=f.relationshipId}catch{}try{const r=await fetch('./communities.json.gz');if(r.ok&&typeof DecompressionStream!=='undefined')community=JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text())}catch(e){console.warn('Community overlay unavailable:',e)}render();document.body.dataset.ready='true'}catch(e){$('app').innerHTML='<div class="panel error"><h2>Unable to load ledger</h2><p>'+esc(e.message)+'</p></div>'}})();
