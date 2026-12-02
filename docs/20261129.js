@@ -284,7 +284,7 @@ function drawMap(){
   siteLayer.clearLayers();arcLayer.clearLayers();contextLayer.clearLayers();ringLayer.clearLayers();
   const selected=mapStatusLine(mapState.filter),found=selected.mapped,g=buildings();
   const zoom=map.getZoom(),radius=Math.max(3,Math.min(7,3+(zoom-10)*.55));
-  const member=b=>b.records.filter(x=>selected.subset.includes(x));
+  const selectedIds=new Set(selected.subset.map(r=>r.Relationship_ID));const member=b=>b.records.filter(x=>selectedIds.has(x.Relationship_ID));
   const senders=g.filter(b=>b.side==='Sender'&&member(b).length);
   const receivers=g.filter(b=>b.side==='Receiver'&&member(b).length);
   const colorFor=r=>{if(mapState.opportunity&&opportunityGeo){const a=pointContext(coord(r,'Sender')),b=pointContext(coord(r,'Receiver'));const rank={'Low Resource':1,'Moderate Resource':2,'High Resource':3,'Highest Resource':4};if(rank[a]&&rank[b])return rank[b]>rank[a]?'#6edbb8':rank[b]<rank[a]?'#ee9c8d':'#d2d2ce'}const e=distinctEvidence(r);return e==='verified'?'#9fd8cf':e==='conflicting'?'#eea79d':'#e3b67c'};
@@ -293,7 +293,7 @@ function drawMap(){
     let weight=unitCount===null?1.6:Math.min(6,1.6+Math.sqrt(Math.max(0,unitCount))*.52);
     const style={color:colorFor(r),weight,opacity:.8,dashArray:distinctEvidence(r)==='verified'?null:'6 6'};
     const line=L.polyline([a,b],style).addTo(arcLayer);
-    line.bindTooltip(esc(r.Relationship_ID)+' · '+esc(unitCount===null?'Individual units unknown':unitCount+' units')+' · '+esc(r.Evidence_Status));
+    line.bindTooltip(esc(r.Relationship_ID)+' · '+esc(researchLabel(r))+' · '+esc(r.Evidence_Status));
     line.on('click',()=>{focus=r.Relationship_ID;showGeoDetail(r)});
     const tangent=[b[0]-a[0],(b[1]-a[1])*Math.cos(b[0]*Math.PI/180)];
     const length=Math.hypot(...tangent)||1,angle=Math.atan2(tangent[1],tangent[0])*180/Math.PI;
@@ -442,7 +442,7 @@ const CURRENT_INFERRED_20261130=[
 function currentPrimaryMapRows(){
  return CURRENT_PRIMARY_20261130.map(d=>{
  const old=rows.find(r=>r.Relationship_ID===d[0])||{};
- return {...old,Relationship_ID:d[0],Record_Type:'Transfer relationship · current primary query',Sender_Project_Name:d[1],Receiver_Project_Name:d[2],Units_Transferred:d[3]==null?'':String(d[3]),Sender_Latitude:d[4]??'',Sender_Longitude:d[5]??'',Receiver_Latitude:d[6]??'',Receiver_Longitude:d[7]??'',Evidence_Status:d[8],Current_Primary_Query:true};
+ return {...old,Relationship_ID:d[0],Record_Type:'Transfer relationship · current primary query',Sender_Project_Name:d[1],Receiver_Project_Name:d[2],Units_Transferred:d[3]==null?'':String(d[3]),Sender_Latitude:d[4]??'',Sender_Longitude:d[5]??'',Receiver_Latitude:d[6]??'',Receiver_Longitude:d[7]??'',Evidence_Status:d[8],Relationship_Status:'Current primary documented relationship per November 30 Query Base; inspect source details and any unresolved legal schedule.',Evidence_Summary:'Current November 30 Query Base: '+d[1]+' → '+d[2]+'; '+(d[3]==null?'individual unit quantity not established':d[3]+' quantified units')+'. Evidence: '+d[8]+'. Historical detailed records may preserve superseded classifications.',Current_Primary_Query:true};
  });
 }
 function currentMapRows(){
@@ -497,5 +497,18 @@ masterHomepage=function(){
  return s.replace(anchor,deliveryTracker()+anchor.replace('05 / SPATIAL','06 / SPATIAL'));
 };
 overviewPage=masterHomepage;
+
+
+const priorReconciliationEvidence=distinctEvidence;
+distinctEvidence=function(r){
+ if(r.Current_Primary_Query){
+  const v=clean(r.Evidence_Status).toLowerCase();
+  if(v.startsWith('verified')||v.startsWith('confirmed'))return 'verified';
+  if(v.includes('conflict'))return 'conflicting';
+  return 'unverified';
+ }
+ if(r.Analytical_Unit_Attribution!=null)return 'unverified';
+ return priorReconciliationEvidence(r);
+};
 
 (async function init(){try{const response=await fetch(CSV,{cache:'no-store'});if(!response.ok)throw Error('Audited ledger CSV could not load');rows=parseCsv(await response.text());if(!rows.length)throw Error('No ledger rows parsed');let p=new URLSearchParams(location.search);tab=tabs.some(t=>t[0]===p.get('tab'))?p.get('tab'):'overview';try{const f=JSON.parse(p.get('focus')||'{}');if(rows.some(x=>x.Relationship_ID===f.relationshipId))focus=f.relationshipId}catch{}try{const r=await fetch('./communities.json.gz');if(r.ok&&typeof DecompressionStream!=='undefined')community=JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text())}catch(e){console.warn('Community overlay unavailable:',e)}render();document.body.dataset.ready='true'}catch(e){$('app').innerHTML='<div class="panel error"><h2>Unable to load ledger</h2><p>'+esc(e.message)+'</p></div>'}})();
