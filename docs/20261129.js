@@ -424,13 +424,13 @@ bindCommon=function(){
 const CURRENT_PRIMARY_20261130=[
 ['P2B-T-001','Park Summit','The Bel',24,32.7406387,-117.159756,32.7490441,-117.1571245,'Verified'],
 ['P2B-T-004','Twain Avenue sender','ShoreLINE',10,32.7422706,-117.180823,32.7809443,-117.0976246,'Verified'],
-['P2B-T-003','Digital-Columbia & A TMW','1267 Eleventh Avenue',15,32.7184585,-117.1676514,null,null,'Verified'],
+['P2B-T-003','Digital-Columbia & A TMW','1267 Eleventh Avenue',15,32.71845848,-117.16765135,32.71858348,-117.15440258,'Verified'],
 ['P2B-T-006','Quince Apartments','Ladera',22,32.7385668,-117.1618923,32.916377,-117.1117945,'Verified'],
 ['P2B-T-008','The Lindley','The Bel',35,32.7193573,-117.1671165,32.7490441,-117.1571245,'Verified'],
 ['P2B-T-009','9040 Friars Road','Ladera',10,null,null,32.916377,-117.1117945,'Documented administrative link'],
 ['P2B-T-010','4016 Third','Ladera',13,null,null,32.916377,-117.1117945,'Documented administrative link'],
-['P2B-T-1009','3930 Cleveland Avenue','The Refuge',21,null,null,null,null,'Verified — direct DSD administrative link'],
-['P2B-T-1010','6253 Montezuma','6204 / 6206 Hobart Street',2,null,null,null,null,'Confirmed by City entitlement; receiver address disputed'],
+['P2B-T-1009','3930 Cleveland Avenue','The Refuge',21,null,null,32.74588099,-117.12982846,'Verified — direct DSD administrative link'],
+['P2B-T-1010','6253 Montezuma','6204 and 6206 Hobart Street',2,null,null,null,null,'Confirmed City permit R-313815: receiving addresses named; completion separate'],
 ['P2B-T-1011','Terrasini','Terrasini',21,null,null,null,null,'Documented administrative relationship'],
 ['P2B-T-1012','3505 Fifth Avenue','3990 Cleveland Avenue',null,null,null,null,null,'Documented administrative relationship; units not yet quantified'],
 ['P2B-T-1016','1200 Front Street','715 15th Street',null,null,null,null,null,'Documented administrative note; units not yet quantified']
@@ -510,5 +510,65 @@ distinctEvidence=function(r){
  if(r.Analytical_Unit_Attribution!=null)return 'unverified';
  return priorReconciliationEvidence(r);
 };
+
+
+/* Dec 1 evidence-first publication rules: locations are not claims about occupancy. */
+const CITATION_NOTES_20261201={
+ 'P2B-T-003':{source:'https://geo.sandag.org/server/rest/services/Hosted/Address_Points/FeatureServer/0',detail:'Matched the ledger address 1267 Eleventh Avenue to the same project’s recorded GIS alias, 1267 11th Avenue (source GIS point).'},
+ 'P2B-T-1010':{source:'https://docs.sandiego.gov/council_reso_ordinance/rao2021/r-313815.pdf',detail:'City Council Resolution R-313815 adopted December 7, 2021 specifies two off-site units from 6253–6273 Montezuma Road at 6204 and 6206 Hobart Street, receiving Project 642574 / building permit 2318052. Later occupancy and final instrument inspection are separate.'},
+ 'P2B-T-001':{source:'https://sdhc.org/news-release/the-bel-grand-opening/',detail:'Park Summit: 24 Density Bonus units assigned to The Bel under the current 59-unit SDHC-supported sender set; the 2026 site opening corroborates 79 restricted homes at the receiver.'},
+ 'P2B-T-008':{source:'https://sdhc.org/news-release/the-bel-grand-opening/',detail:'The Lindley: 35 Density Bonus units assigned to The Bel under the current 59-unit SDHC-supported sender set; the 2026 site opening is separate from occupancy of each assigned unit.'}
+};
+const auditMapDetails=detailHtml;
+detailHtml=function(r){
+ let out=auditMapDetails(r);
+ const cite=CITATION_NOTES_20261201[r.Relationship_ID];
+ if(cite)out+='<div class="source-spotlight"><b>Current source-grounded finding</b><p>'+esc(cite.detail)+'</p><a target="_blank" rel="noopener noreferrer" href="'+esc(cite.source)+'">Read primary geographic or agency record ↗</a></div>';
+ if(r.Current_Primary_Query)out=out.replace('Delivery: Unverified','Delivery: Verify sender-specific fulfillment separately');
+ return out;
+};
+const beforeMapShellEvidence=mapShell;
+mapShell=function(){
+ const s=beforeMapShellEvidence();
+ return s.replace('<div class="map-layout">','<div class="map-layout">').replace('</div></div></div>','</div></div></div>');
+};
+const previousMapDrawEvidence=drawMap;
+drawMap=function(){
+ previousMapDrawEvidence();
+ if(!$('map'))return;
+ const holder=$('map').closest('.map-wrap');
+ const parent=holder?.parentElement;
+ if(!parent)return;
+ let panel=parent.querySelector('#source-pathway-panel');
+ if(!panel){
+   panel=document.createElement('section');panel.id='source-pathway-panel';panel.className='source-pathway-panel';parent.appendChild(panel);
+ }
+ const q=currentPrimaryMapRows(),mapped=q.filter(r=>coord(r,'Sender')&&coord(r,'Receiver')).length;
+ panel.innerHTML='<div class="section-index">SOURCE-NAMED PATHWAYS · NOT LIMITED TO COMPLETE GIS PAIRS</div><h3>What do the records say, including addresses still being matched?</h3><p class="note">All '+q.length+' primary links are included below. '+mapped+' have both mapped points; the remainder retain their named addresses and allocated quantities. A missing coordinate never cancels a source-established connection.</p>'+
+ '<div class="pathway-list">'+q.map(r=>{
+ const enough=!!coord(r,'Sender')&&!!coord(r,'Receiver');
+ const state=enough?'Both points joined':coord(r,'Sender')||coord(r,'Receiver')?'One endpoint joined':'Addresses documented · GIS join pending';
+ const confidence=distinctEvidence(r)==='verified'?'Source-supported':'Administrative / source-supported';
+ return '<button type="button" class="pathway-record" data-current-path="'+esc(r.Relationship_ID)+'"><div class="pathway-head"><b>'+esc(r.Relationship_ID)+'</b><span class="status '+(enough?'verified':'')+'">'+esc(state)+'</span></div><div>'+esc(name(r,'Sender'))+' <span class="arrow-inline">→</span> '+esc(name(r,'Receiver'))+'</div><small>'+esc(unit(r))+' · '+esc(confidence)+'</small></button>';
+ }).join('')+'</div>';
+ parent.querySelectorAll('[data-current-path]').forEach(b=>b.onclick=()=>{
+ const r=currentPrimaryMapRows().find(x=>x.Relationship_ID===b.dataset.currentPath);
+ if(r){focus=r.Relationship_ID;showGeoDetail(r)}
+ });
+};
+const oldBelHeadline=masterHomepage;
+masterHomepage=function(){
+ let html=oldBelHeadline();
+ html=html.replace('71 incoming units attributed to seven origin projects, plus eight of The Bel’s own. The allocation residual is zero; the remaining question concerns sender-specific legal confirmation and occupancy.',
+ '59 off-site Density Bonus units (24 Park Summit + 35 The Lindley) are supported in the SDHC source. The broader 71-incoming / 8-own reconstruction remains visible as administrative accounting, not a claim that seven executed sender instruments were reviewed.');
+ html=html.replace('Seven sending projects account for the 71 incoming units. Park Summit (24) and The Lindley (35) account for 59 of them. The remaining 12 come from Denizen, 2426 Fourth, and three Mission Village addresses.',
+ 'The current primary SDHC-supported density-bonus allocation is 59 from Park Summit and The Lindley. Earlier administrative City/CPRA reconciliation identifies another 12 attributed units, for 71 in the broader reconstruction. Those 12 are shown in a different evidence category.');
+ html=html.replace('November 30 expanded master, Findings Register F-03 and Relationship Ledger.',
+ 'November 30 expanded master, Ledger Corrections COR-001; SDHC HCR23-058 and the historical City/CPRA allocation reconstruction.');
+ html=html.replace('The Bel 79 restricted / 71 incoming / 8 own','The Bel 79 restricted / 59 SDHC-supported Density Bonus + 12 administratively reconstructed incoming / 8 historically recorded own');
+ html=html.replace('The Bel 79 restricted','The Bel 79 restricted');
+ return html;
+};
+overviewPage=masterHomepage;
 
 (async function init(){try{const response=await fetch(CSV,{cache:'no-store'});if(!response.ok)throw Error('Audited ledger CSV could not load');rows=parseCsv(await response.text());if(!rows.length)throw Error('No ledger rows parsed');let p=new URLSearchParams(location.search);tab=tabs.some(t=>t[0]===p.get('tab'))?p.get('tab'):'overview';try{const f=JSON.parse(p.get('focus')||'{}');if(rows.some(x=>x.Relationship_ID===f.relationshipId))focus=f.relationshipId}catch{}try{const r=await fetch('./communities.json.gz');if(r.ok&&typeof DecompressionStream!=='undefined')community=JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text())}catch(e){console.warn('Community overlay unavailable:',e)}render();document.body.dataset.ready='true'}catch(e){$('app').innerHTML='<div class="panel error"><h2>Unable to load ledger</h2><p>'+esc(e.message)+'</p></div>'}})();
