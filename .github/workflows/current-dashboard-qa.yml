@@ -1,0 +1,36 @@
+name: Current dashboard browser QA
+on:
+  push:
+    paths:
+      - 'docs/**'
+      - 'tests/current-dashboard-smoke.cjs'
+      - '.github/workflows/current-dashboard-qa.yml'
+  workflow_dispatch:
+jobs:
+  visual-and-functional:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright and browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Start GitHub Pages content locally
+        run: |
+          python3 -m http.server 4173 --directory docs > /tmp/p2b-server.log 2>&1 &
+          echo $! > /tmp/p2b-server.pid
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Chromium desktop and mobile QA
+        run: node tests/current-dashboard-smoke.cjs
+      - name: Upload screenshots and failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: current-dashboard-browser-qa
+          path: test-results/
+          retention-days: 14
