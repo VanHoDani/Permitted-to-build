@@ -43,9 +43,9 @@ function mapShell(){return '<div class="map-layout"><aside class="panel map-cont
 function toggle(id,title,checked){return '<label class="toggle"><input type="checkbox" data-layer="'+id+'" '+(checked?'checked':'')+'><span>'+title+'</span></label>'}
 function geographyPage(){const t=totals();return '<div class="intro"><div><div class="eyebrow">SPATIAL ANALYSIS · NOVEMBER 2026</div><h1>Follow the origin. <em>Locate the obligation.</em></h1><p class="lede">Explore sending and receiving locations together with community boundaries, receiver concentration, distance rings and documented evidence status. Location coverage is measured, not assumed.</p></div><aside class="scope"><div class="eyebrow">MAPPED TRANSFER CONNECTIONS</div><div class="big">'+t.mapped.length+'</div><p>Of '+t.transfer.length+' transfer-related records. Unmapped records remain available in the ledger.</p></aside></div>'+
  '<section class="section">'+heading('Where do recorded transfer pathways cross communities?','Toggle community boundaries, receiver concentration and distance overlays to compare location patterns; inspect the actual evidence on selection.','GIS overlays show relative research concentration and geometric proximity, not income segregation, causation, accessible routes or demonstrated occupancy.')+mapShell()+'</section>'}
-function ledgerPage(){return '<div class="intro"><div><div class="eyebrow">AUDITED RELATIONSHIP LEDGER</div><h1>Inspect the record. <em>Not just the total.</em></h1><p class="lede">Each row preserves its recorded origin, receiving site, obligation type, source notes, audit treatment, and unresolved differences.</p></div><aside class="scope"><div class="eyebrow">RECORDS AVAILABLE</div><div class="big">'+rows.length+'</div><p>Searchable November 28 snapshot. Source rows preserve their own as-of dates.</p></aside></div>'+
+function ledgerPage(){return '<div class="intro"><div><div class="eyebrow">AUDITED RELATIONSHIP LEDGER</div><h1>Inspect the record. <em>Not just the total.</em></h1><p class="lede">Each row preserves its recorded origin, receiving site, obligation type, source notes, audit treatment, and unresolved differences.</p></div><aside class="scope"><div class="eyebrow">RECORDS AVAILABLE</div><div class="big">'+rows.length+'</div><p>Current 55-row query-base snapshot, audited December 1. Source rows preserve their own as-of dates.</p></aside></div>'+
  '<div class="toolbar"><input type="search" id="search" aria-label="Search ledger" placeholder="Search projects, addresses, IDs or notes…"><select id="typefilter" aria-label="Pathway type"><option value="all">All record types</option><option value="transfer">Transfers / receiver groups</option><option value="onsite">On-site obligations</option><option value="fee">In-lieu fee pathways</option></select><span id="results" class="small"></span></div><div class="panel wrap"><table class="record-table"><thead><tr><th>ID / pathway</th><th>Sending / origin</th><th>Receiving site</th><th>Units</th><th>Evidence</th><th>Audit / limitation</th></tr></thead><tbody id="records"></tbody></table></div><div id="record-detail" class="panel detail" style="margin-top:18px"></div>'}
-function methodsPage(){const t=totals();return '<div class="intro"><div><div class="eyebrow">PROVENANCE · MEASUREMENT · CAUTIONS</div><h1>What is known. <em>What remains unverified.</em></h1><p class="lede">The dashboard is a research index, not a completed-housing production dataset. Its central unit of analysis is the relationship or compliance pathway rather than a single building permit.</p></div></div><div class="columns"><section class="panel"><h3>Data lineage</h3><p>Primary display: <b>Permitted_to_Build_2026-11-28_Audited_Relationships.csv</b>, extracted from the November 28 audited master research ledger. Record timestamps vary; this site revision is November 29, 2026.</p><p>Transfer-related rows: <b>'+t.transfer.length+'</b>. On-site comparison rows: <b>'+t.onsite.length+'</b>. Fee-related rows: <b>'+t.fee.length+'</b>. Total: <b>'+rows.length+'</b>.</p><a class="download" href="./downloads/relationship-ledger.csv" download>Download all fields ↗</a></section><section class="panel"><h3>Interpretation rules</h3><p>Verified sending-receiving relationships are not proof of individual occupancy. Administrative records and historical approvals remain explicitly differentiated. Parent receiving groups and their child relationships are not added together. Project-level units, restricted units, transferred units, recorded units and completed units cannot be interchanged.</p><p>Where an audit classification conflicts with relationship-specific primary evidence, both are preserved for review rather than silently resolved. A blank unit value stays unknown.</p></section><section class="panel"><h3>Geospatial methodology</h3><p>Map points come from recorded latitude/longitude pairs in the relationship export; sites without usable coordinates are not plotted. Receiving locations are deduplicated by approximate coordinates. Straight segments do not represent walking or driving routes.</p><p>Community overlays are sourced from the existing municipal geography data package. Receiver concentration counts unique mapped receiving points within each polygon; it is not an affordability rate. Proximity rings are distances on the earth’s surface, not service areas.</p></section><section class="panel"><h3>Evidence still required for stronger claims</h3><p>Executed off-site agreements, permit lineage, final restricted-unit allocations, fee-payer receipts, fund disbursement identifiers, certificate-of-occupancy evidence and parcel-level geospatial joins where addresses are ambiguous.</p><p>Coverage is not completeness: the ledger contains documented and investigatory pathways and should not be interpreted as every San Diego program action.</p></section></div>'}
+function methodsPage(){const t=totals();return '<div class="intro"><div><div class="eyebrow">PROVENANCE · MEASUREMENT · CAUTIONS</div><h1>What is known. <em>What remains unverified.</em></h1><p class="lede">The dashboard is a research index, not a completed-housing production dataset. Its central unit of analysis is the relationship or compliance pathway rather than a single building permit.</p></div></div><div class="columns"><section class="panel"><h3>Data lineage</h3><p>Primary display: <b>Permitted_to_Build_2026-12-01_Current_Master_55.csv</b>, extracted from the November 28 audited master research ledger. Record timestamps vary; this site revision is November 29, 2026.</p><p>Transfer-related rows: <b>'+t.transfer.length+'</b>. On-site comparison rows: <b>'+t.onsite.length+'</b>. Fee-related rows: <b>'+t.fee.length+'</b>. Total: <b>'+rows.length+'</b>.</p><a class="download" href="./downloads/relationship-ledger.csv" download>Download all fields ↗</a></section><section class="panel"><h3>Interpretation rules</h3><p>Verified sending-receiving relationships are not proof of individual occupancy. Administrative records and historical approvals remain explicitly differentiated. Parent receiving groups and their child relationships are not added together. Project-level units, restricted units, transferred units, recorded units and completed units cannot be interchanged.</p><p>Where an audit classification conflicts with relationship-specific primary evidence, both are preserved for review rather than silently resolved. A blank unit value stays unknown.</p></section><section class="panel"><h3>Geospatial methodology</h3><p>Map points come from recorded latitude/longitude pairs in the relationship export; sites without usable coordinates are not plotted. Receiving locations are deduplicated by approximate coordinates. Straight segments do not represent walking or driving routes.</p><p>Community overlays are sourced from the existing municipal geography data package. Receiver concentration counts unique mapped receiving points within each polygon; it is not an affordability rate. Proximity rings are distances on the earth’s surface, not service areas.</p></section><section class="panel"><h3>Evidence still required for stronger claims</h3><p>Executed off-site agreements, permit lineage, final restricted-unit allocations, fee-payer receipts, fund disbursement identifiers, certificate-of-occupancy evidence and parcel-level geospatial joins where addresses are ambiguous.</p><p>Coverage is not completeness: the ledger contains documented and investigatory pathways and should not be interpreted as every San Diego program action.</p></section></div>'}
 function bindCommon(){document.querySelectorAll('[data-open]').forEach(e=>e.onclick=()=>goto('relationships',e.dataset.open));document.querySelectorAll('[data-target]').forEach(e=>e.onclick=()=>{goto(e.dataset.target);const f=e.dataset.location;if(f){setTimeout(()=>{const r=rows.find(x=>name(x,'Receiver')===f);if(r){focus=r.Relationship_ID;showGeoDetail(r)}},300)}});if($('search')){const s=$('search'),t=$('typefilter');const apply=()=>drawLedger(s.value,t.value);s.oninput=apply;t.onchange=apply;apply()}if($('basemap')){for(const [k,v] of Object.entries(mapState)){if(k==='basemap')$('basemap').value=v;else if(k==='filter')$('evidencefilter').value=v;else{const el=document.querySelector('[data-layer="'+k+'"]');if(el)el.checked=v}}}}
 function drawLedger(query='',type='all'){const q=clean(query).toLowerCase();const subset=rows.filter(r=>(!q||Object.values(r).some(v=>clean(v).toLowerCase().includes(q)))&&(type==='all'||type==='transfer'&&isTransfer(r)||type==='onsite'&&isOnsite(r)||type==='fee'&&isFee(r)));$('results').textContent=subset.length+' of '+rows.length+' records';$('records').innerHTML=subset.map(r=>'<tr data-id="'+esc(r.Relationship_ID)+'"><td><b class="path">'+esc(r.Relationship_ID)+'</b><div class="small">'+esc(r.Record_Type)+'</div></td><td>'+esc(name(r,'Sender'))+'<div class="small">'+esc(r.Sender_Address||r.Project_Address)+'</div></td><td>'+esc(name(r,'Receiver'))+'<div class="small">'+esc(r.Receiver_Address)+'</div></td><td>'+esc(unit(r))+'</td><td><span class="status '+(evidence(r)==='verified'?'verified':evidence(r)==='conflicting'?'conflict':'')+'">'+esc(r.Evidence_Status||'Unclassified')+'</span></td><td class="small">'+esc(r.Audit_Classification_2026_11_22||r.Relationship_Status)+'</td></tr>').join('');$('records').onclick=e=>{const id=e.target.closest('[data-id]')?.dataset.id;if(id){focus=id;showLedgerDetail(id)}};showLedgerDetail(rows.some(r=>r.Relationship_ID===focus)?focus:subset[0]?.Relationship_ID)}
 function sourceLinks(text){return (clean(text).match(/https?:\/\/[^\s|;]+/g)||[]).map(url=>{const href=url.replace(/[),.]+$/,'');return '<a class="source-link" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(href)+'</a>'}).join('')}
@@ -238,7 +238,7 @@ detailHtml=function(r){
 const oldLedgerPage=ledgerPage;
 ledgerPage=function(){
  let s=oldLedgerPage();
- s=s.replace('Searchable November 28 snapshot.','Historical 57-row November 28 snapshot; the November 30 master holds 55 current query-base rows.');
+ s=s.replace('Current 55-row query-base snapshot, audited December 1.','Historical 57-row November 28 snapshot; the November 30 master holds 55 current query-base rows.');
  s=s.replace('<th>Evidence</th>','<th>Relationship / delivery evidence</th>');
  s=s.replace('<th>Audit / limitation</th>','<th>Historical audit category / limitation</th>');
  s=s.replace('</div><div class="panel wrap">','</div><div class="ledger-lineage">55 = Nov 30 master Query Base relationship/pathway rows · 57 = historical Nov 28 public export rows · 74 = sheets in Nov 30 master. These are different measures, not interchangeable totals.</div><div class="panel wrap">');
@@ -579,10 +579,10 @@ const BEL_ALL_SENDERS=[
  {id:'P2B-T-001',sender:'Park Summit',count:24},
  {id:'P2B-T-008',sender:'The Lindley',count:35},
  {id:'P2B-T-007',sender:'Denizen',count:4},
- {id:'BEL-2426-FOURTH',sender:'2426 Fourth Avenue',count:1},
- {id:'BEL-MV-3241',sender:'Mission Village · 3241',count:3},
- {id:'BEL-MV-3222',sender:'Mission Village · 3222',count:2},
- {id:'BEL-MV-2696',sender:'Mission Village · 2696',count:2}
+ {id:'P2B-T-1005',sender:'2426 Fourth Avenue',count:1},
+ {id:'P2B-T-1006',sender:'Mission Village · 3241',count:3},
+ {id:'P2B-T-1007',sender:'Mission Village · 3222',count:2},
+ {id:'P2B-T-1008',sender:'Mission Village · 2696',count:2}
 ];
 function allBelSenderSummary(){
  const total=BEL_ALL_SENDERS.reduce((n,x)=>n+x.count,0);
@@ -603,4 +603,61 @@ methodsPage=function(){
  return '<section class="ledger-lineage"><b>Controlling The Bel reconciliation:</b> all seven senders identified; 24 Park Summit + 35 Lindley + 4 Denizen + 1 at 2426 Fourth + 3 at Mission Village 3241 + 2 at Mission Village 3222 + 2 at Mission Village 2696 = 71 incoming. Add eight receiver-owned restricted units = 79 restricted units. The older two-sender-only interpretation is superseded and must not be presented as the current total.</section>'+h;
 };
 
-(async function init(){try{const response=await fetch(CSV,{cache:'no-store'});if(!response.ok)throw Error('Audited ledger CSV could not load');rows=parseCsv(await response.text());if(!rows.length)throw Error('No ledger rows parsed');let p=new URLSearchParams(location.search);tab=tabs.some(t=>t[0]===p.get('tab'))?p.get('tab'):'overview';try{const f=JSON.parse(p.get('focus')||'{}');if(rows.some(x=>x.Relationship_ID===f.relationshipId))focus=f.relationshipId}catch{}try{const r=await fetch('./communities.json.gz');if(r.ok&&typeof DecompressionStream!=='undefined')community=JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text())}catch(e){console.warn('Community overlay unavailable:',e)}render();document.body.dataset.ready='true'}catch(e){$('app').innerHTML='<div class="panel error"><h2>Unable to load ledger</h2><p>'+esc(e.message)+'</p></div>'}})();
+
+/* PUBLIC RELEASE DATA BINDING 2026-12-01:
+   Publication grain = 55 original Query Base rows; 12 current primary transfers.
+   Deliberately retain non-primary/context records but never add them into transfer totals.
+   Seven Bel source-identifications stay present. */
+function currentPublicRecord(q){
+ return {
+  ...q,Relationship_ID:q.Relationship_ID,
+  Project_Name:q.Origin_Project,Project_Address:q.Origin_Address,
+  Sender_Project_Name:q.Origin_Project,Sender_Address:q.Origin_Address,
+  Receiver_Project_Name:q.Receiver_Project,Receiver_Address:q.Receiver_Address,
+  Sender_Latitude:q.Origin_Latitude,Sender_Longitude:q.Origin_Longitude,
+  Receiver_Latitude:q.Receiver_Latitude,Receiver_Longitude:q.Receiver_Longitude,
+  Sender_APN:q.Recorded_Sender_APN,Receiver_APN:q.Recorded_Receiver_APN,
+  Units_Transferred:q.Units, Evidence_Summary:q.Document_Reference,
+  Delivery_Status:q.Receiver_Build_Status,
+  Audit_Classification_2026_11_22:q.Analytical_Class,
+  Audit_Treatment_2026_11_22:q.Relationship_Status,
+  As_of_Date:q.Latest_As_Of,Research_Notes:q.Analytical_Note,
+  Analytical_Unit_Attribution:q.Relationship_ID==='P2B-T-011'?6:q.Relationship_ID==='P2B-T-012'?14:null,
+  Current_Primary_Query:q.Primary_Transfer==='Yes'
+ };
+}
+currentPrimaryMapRows=function(){
+ return rows.filter(r=>r.Primary_Transfer==='Yes');
+};
+currentMapRows=function(){
+ const excluded=new Set(['P2B-T-002','P2B-T-005','P2B-T-013','P2B-T-1014']);
+ return rows.filter(r=>{
+  if(excluded.has(r.Relationship_ID))return false;
+  if(!r.Sender_Project_Name||!r.Receiver_Project_Name||r.Record_Type?.startsWith('On-site')||r.Record_Type?.startsWith('Fee')||r.Relationship_ID?.startsWith('FEE-'))return false;
+  return /transfer|sender|receiver|relationship/i.test(r.Record_Type||'')&&r.Pathway!=='On-site';
+ });
+};
+const publicMapStatus=mapStatusLine;
+mapStatusLine=function(filter){
+ const subset=currentMapRows().filter(r=>filter==='all'||distinctEvidence(r)===filter);
+ const mapped=subset.filter(r=>coord(r,'Sender')&&coord(r,'Receiver'));
+ const primary=currentPrimaryMapRows(),full=primary.filter(r=>coord(r,'Sender')&&coord(r,'Receiver')).length;
+ return {subset,mapped,label:mapped.length+' of '+subset.length+' active named relationships shown as complete map links. Current-primary geographic coverage '+full+' of '+primary.length+'. All other relationships remain inspectable even without coordinates.'};
+};
+const originalPublicLedger=ledgerPage;
+ledgerPage=function(){
+ let s=originalPublicLedger();
+ s=s.replace(/Historical 57-row November 28 snapshot[^<]*/g,'Current synchronized 55-row December 1 research export; includes 12 current primary transfer rows.');
+ s=s.replace(/57 = historical[^<]*/g,'55 = current reconciled query-base records · 12 current primary relationships · 82 = workbook sheets in the December 1 release. These are distinct measurement grains.');
+ s=s.replace(/57-row historical[^<]*/g,'55-row current reconciled export');
+ return s;
+};
+const oldPublicMethods=methodsPage;
+methodsPage=function(){
+ let s=oldPublicMethods();
+ s=s.replace(/57 = historical[^<]*/g,'55 = current public query-base records');
+ s=s.replace('Primary display: <b>Permitted_to_Build_2026-11-28_Audited_Relationships.csv</b>, extracted from the November 28 audited master research ledger. Record timestamps vary; this site revision is November 29, 2026.','Primary display: <b>Permitted_to_Build_CURRENT_MASTER_55_Published_2026-12-01.csv</b>, extracted from the complete November 30 Query Base and audited December 1, 2026. All 55 rows have their original IDs, context, coordinates, source notes and current audit statuses. The 2026-11-28 export is separately archived.');
+ return s;
+};
+
+(async function init(){try{const response=await fetch(CSV,{cache:'no-store'});if(!response.ok)throw Error('Audited ledger CSV could not load');rows=parseCsv(await response.text()).map(currentPublicRecord);if(!rows.length)throw Error('No ledger rows parsed');let p=new URLSearchParams(location.search);tab=tabs.some(t=>t[0]===p.get('tab'))?p.get('tab'):'overview';try{const f=JSON.parse(p.get('focus')||'{}');if(rows.some(x=>x.Relationship_ID===f.relationshipId))focus=f.relationshipId}catch{}try{const r=await fetch('./communities.json.gz');if(r.ok&&typeof DecompressionStream!=='undefined')community=JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text())}catch(e){console.warn('Community overlay unavailable:',e)}render();document.body.dataset.ready='true'}catch(e){$('app').innerHTML='<div class="panel error"><h2>Unable to load ledger</h2><p>'+esc(e.message)+'</p></div>'}})();
