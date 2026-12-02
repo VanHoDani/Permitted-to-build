@@ -17,9 +17,12 @@ jobs:
           node-version: '22'
       - name: Install Playwright and browser
         run: |
-          npm init -y
-          npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps chromium
+          npm install --no-save playwright@1.51.1
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
       - name: Start GitHub Pages content locally
         run: |
           python3 -m http.server 4173 --directory docs > /tmp/p2b-server.log 2>&1 &

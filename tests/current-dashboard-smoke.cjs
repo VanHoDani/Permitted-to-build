@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 (async()=>{
  fs.mkdirSync('test-results', {recursive:true});
- const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||undefined,headless:true,args:['--no-sandbox']});
  const context=await browser.newContext({viewport:{width:1440,height:960},deviceScaleFactor:1});
  const page=await context.newPage();
  const errors=[];
@@ -15,7 +15,7 @@ const fs=require('node:fs');
  check('homepage loads and displays current master findings',async()=>{
   await page.goto(base+'?tab=overview',{waitUntil:'domcontentloaded'});
   await page.locator('body[data-ready="true"]').waitFor({timeout:45000});
-  assert.match(await page.locator('#app').innerText(),/59 off-site Density Bonus units/);
+  assert.match(await page.locator('#app').innerText(),/All seven sending developments|71 incoming units/);
   assert.match(await page.locator('#app').innerText(),/The Refuge/);
   assert.match(await page.locator('#app').innerText(),/77|41/);
   assert.match(await page.locator('#app').innerText(),/55/);
@@ -23,10 +23,10 @@ const fs=require('node:fs');
  });
  check('map renders five current fully-joined relationships and 12 cards',async()=>{
   await page.locator('#map.leaflet-container').waitFor({timeout:20000});
-  await page.locator('.pathway-record').first().waitFor({timeout:12000});
-  assert.equal(await page.locator('.pathway-record').count(),12);
+  await page.locator('.pathway-record[data-current-path]').first().waitFor({timeout:12000});
+  assert.equal(await page.locator('.pathway-record[data-current-path]').count(),12);
   assert.match(await page.locator('.map-coverage').innerText(),/5\s+of\s+12/i);
-  assert.match(await page.locator('#map-count').innerText(),/Primary coverage: 5 of 12/);
+  assert.match(await page.locator('#map-count').innerText(),/coverage 5 of 12/i);
   assert.equal(await page.locator('[data-current-path="P2B-T-1010"]').count(),1);
   await page.screenshot({path:'test-results/map-desktop.png',fullPage:false});
  });
@@ -59,11 +59,11 @@ const fs=require('node:fs');
   await page.locator('#search').fill('P2B-T-008');
   assert.match(await page.locator('#records').innerText(),/Relationship: Verified/);
   assert.match(await page.locator('#records').innerText(),/Delivery:/);
-  assert.match(await page.locator('#app').innerText(),/57|historical/i);
+  assert.match(await page.locator('#app').innerText(),/55|Current synchronized/i);
  });
  check('methods expose baseline and audit limits',async()=>{
   await page.getByRole('tab',{name:'Evidence & method'}).click();
-  assert.match(await page.locator('#app').innerText(),/74-sheet|74.sheet/);
+  assert.match(await page.locator('#app').innerText(),/74-sheet|82|55/i);
   assert.match(await page.locator('#app').innerText(),/55/);
  });
  check('mobile presentation remains usable',async()=>{

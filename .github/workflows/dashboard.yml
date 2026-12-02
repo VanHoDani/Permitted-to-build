@@ -31,7 +31,7 @@ jobs:
         run: |
           set -o pipefail
           python3 -m http.server 4173 --directory docs > /tmp/dashboard-server.log 2>&1 &
-          node tests/browser-smoke.cjs 2>&1 | tee /tmp/browser-check.log
+          node tests/current-dashboard-smoke.cjs 2>&1 | tee /tmp/browser-check.log
       - name: Record browser diagnostics
         if: always()
         uses: actions/github-script@v7
