@@ -200,7 +200,7 @@ const oldMapShell=mapShell;
 mapShell=function(){
  let s=oldMapShell();
  s=s.replace('<option value="dark">Dark streets · labels</option>','<option value="dark">Dark · tonal topography (no key)</option>');
- s=s.replace("toggle('concentration','Receiving-site concentration by community',false)","toggle('opportunity','2026 TCAC/HCD tract opportunity',false)");
+ s=s.replace('data-layer="concentration"','data-layer="opportunity"').replace('Receiving-site concentration by community','2026 TCAC/HCD tract opportunity');
  s=s.replace('<div class="group"><div class="group-title">EVIDENCE FILTER</div>',
  '<div class="group"><div class="group-title">MAP EXTENT</div><button type="button" id="cluster-view" class="secondary-button">Uptown / North Park</button> <button type="button" id="all-view" class="secondary-button">All mapped locations</button></div><div class="group"><div class="group-title">EVIDENCE FILTER</div>');
  s=s.replace('<p id="map-count" class="note"></p>','<p id="map-count" class="note" aria-live="polite"></p><p id="opportunity-state" class="note"></p>');
